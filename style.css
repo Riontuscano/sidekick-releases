@@ -1,0 +1,707 @@
+:root{
+  --paper:#f8f6ec;
+  --card:#fffef8;
+  --lime:#d4f53c;
+  --ink:#111;
+  --muted:#504f45;
+  --line:2.5px solid var(--ink);
+  --shadow:5px 5px 0 var(--ink)}
+  *{
+    box-sizing:border-box}
+    html{
+      scroll-behavior:smooth;
+      scroll-padding-top:24px}
+      body{
+        margin:0;
+        color:var(--ink);
+        background:radial-gradient(circle,#c9c7bb 1.2px,transparent 1.3px) 0 0/18px 18px,var(--paper);
+        font-family:"Google Sans",system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+        line-height:1.6}
+        a{
+          color:inherit;
+          text-underline-offset:4px}
+          button{
+            font:inherit}
+            img{
+              max-width:100%;
+              height:auto;
+              display:block}
+              svg{
+                display:block}
+                ::selection{
+                  background:var(--lime)}
+                  :focus-visible{
+                    outline:3px solid #305500;
+                    outline-offset:5px}
+                    .wrap{
+                      width:min(1180px,calc(100% - 48px));
+                      margin-inline:auto}
+                      .site-header{
+                        display:flex;
+                        align-items:center;
+                        justify-content:space-between;
+                        gap:24px;
+                        padding-block:25px}
+                        .brand{
+                          display:inline-flex;
+                          align-items:center;
+                          gap:10px;
+                          font-size:27px;
+                          font-weight:800;
+                          letter-spacing:-1.1px;
+                          text-decoration:none}
+                          .brand img{
+                            width:43px;
+                            height:43px;
+                            border:2px solid;
+                            border-radius:11px}
+                            .site-header nav{
+                              display:flex;
+                              gap:30px;
+                              align-items:center;
+                              font-size:14px;
+                              font-weight:650}
+                              .site-header nav a{
+                                text-decoration:none}
+                                .site-header nav a:hover{
+                                  text-decoration:underline}
+                                  .nav-download{
+                                    background:var(--card);
+                                    border:2px solid;
+                                    border-radius:50px;
+                                    padding:8px 19px}
+                                    .skip{
+                                      position:absolute;
+                                      left:15px;
+                                      top:-100px;
+                                      background:var(--lime);
+                                      padding:12px;
+                                      z-index:10}
+                                      .skip:focus{
+                                        top:10px}
+                                        .eyebrow{
+                                          font-size:12px;
+                                          letter-spacing:2px;
+                                          text-transform:uppercase;
+                                          font-weight:800;
+                                          margin:0 0 20px;
+                                          display:flex;
+                                          align-items:center;
+                                          gap:10px}
+                                          .eyebrow:before{
+                                            content:"";
+                                            width:9px;
+                                            height:9px;
+                                            border-radius:50%;
+                                            background:var(--ink)}
+                                            .hero{
+                                              display:grid;
+                                              grid-template-columns:1fr 1.05fr;
+                                              align-items:center;
+                                              gap:45px;
+                                              padding-block:82px 100px}
+                                              .hero h1{
+                                                font-size:clamp(48px,5.5vw,78px);
+                                                line-height:1.02;
+                                                letter-spacing:-4px;
+                                                margin:0 0 25px;
+                                                font-weight:850}
+                                                .highlight{
+                                                  background:linear-gradient(transparent 62%,var(--lime) 62%,var(--lime) 95%,transparent 95%);
+                                                  box-decoration-break:clone;
+                                                  -webkit-box-decoration-break:clone}
+                                                  .hero-sub{
+                                                    max-width:430px;
+                                                    font-size:19px;
+                                                    line-height:1.55;
+                                                    color:var(--muted);
+                                                    margin:0 0 28px}
+                                                    .actions{
+                                                      display:flex;
+                                                      flex-wrap:wrap;
+                                                      gap:14px}
+                                                      .button{
+                                                        display:inline-flex;
+                                                        justify-content:center;
+                                                        align-items:center;
+                                                        gap:10px;
+                                                        border:var(--line);
+                                                        border-radius:50px;
+                                                        box-shadow:3px 3px 0 var(--ink);
+                                                        padding:13px 20px;
+                                                        background:var(--lime);
+                                                        font-size:14px;
+                                                        font-weight:750;
+                                                        text-decoration:none;
+                                                        cursor:pointer;
+                                                        transition:transform .12s,box-shadow .12s}
+                                                        .button.secondary{
+                                                          background:var(--card)}
+                                                          .button:active{
+                                                            transform:translate(2px,2px);
+                                                            box-shadow:1px 1px 0 var(--ink)}
+                                                            .badge{
+                                                              font-size:9px;
+                                                              border:1px solid;
+                                                              border-radius:20px;
+                                                              line-height:1.2;
+                                                              padding:4px 6px;
+                                                              white-space:nowrap;
+                                                              text-transform:uppercase;
+                                                              letter-spacing:.4px}
+                                                              .fine{
+                                                                font-size:12px;
+                                                                color:var(--muted);
+                                                                margin:22px 0 0}
+                                                                .hero-art{
+                                                                  position:relative;
+                                                                  padding:50px 0 20px}
+                                                                  .phone{
+                                                                    position:relative;
+                                                                    border:9px solid #111;
+                                                                    border-radius:29px;
+                                                                    background:#111;
+                                                                    padding:3px;
+                                                                    box-shadow:8px 10px 0 #b6b49e;
+                                                                    transform:rotate(-3deg)}
+                                                                    .phone img{
+                                                                      border-radius:16px;
+                                                                      width:100%}
+                                                                      .phone:after{
+                                                                        content:"";
+                                                                        position:absolute;
+                                                                        left:46%;
+                                                                        bottom:-31px;
+                                                                        width:16%;
+                                                                        height:24px;
+                                                                        border:3px solid;
+                                                                        background:var(--card);
+                                                                        border-radius:0 0 7px 7px;
+                                                                        z-index:-1}
+                                                                        .screen-note{
+                                                                          position:absolute;
+                                                                          right:-10px;
+                                                                          top:0;
+                                                                          background:var(--lime);
+                                                                          border:var(--line);
+                                                                          border-radius:12px;
+                                                                          padding:10px 16px;
+                                                                          transform:rotate(5deg);
+                                                                          font-size:13px;
+                                                                          font-weight:750;
+                                                                          box-shadow:3px 3px 0}
+                                                                          .screen-caption{
+                                                                            display:flex;
+                                                                            align-items:center;
+                                                                            gap:10px;
+                                                                            margin:53px 0 0 30px;
+                                                                            font-size:13px;
+                                                                            font-weight:650}
+                                                                            .screen-caption:before{
+                                                                              content:"↳";
+                                                                              font-size:30px;
+                                                                              line-height:1}
+                                                                              .platforms{
+                                                                                display:flex;
+                                                                                justify-content:space-between;
+                                                                                align-items:center;
+                                                                                gap:20px;
+                                                                                border-block:var(--line);
+                                                                                padding:21px 0;
+                                                                                font-size:13px;
+                                                                                font-weight:650}
+                                                                                .platforms span:first-child{
+                                                                                  font-size:11px;
+                                                                                  letter-spacing:1.5px;
+                                                                                  text-transform:uppercase}
+                                                                                  .section{
+                                                                                    padding-block:92px}
+                                                                                    .section-heading{
+                                                                                      display:flex;
+                                                                                      align-items:end;
+                                                                                      justify-content:space-between;
+                                                                                      gap:32px;
+                                                                                      margin-bottom:35px}
+                                                                                      .section h2,.privacy h1{
+                                                                                        font-size:clamp(34px,4vw,52px);
+                                                                                        line-height:1.12;
+                                                                                        letter-spacing:-2px;
+                                                                                        margin:0}
+                                                                                        .section-heading p{
+                                                                                          max-width:340px;
+                                                                                          font-size:15px;
+                                                                                          color:var(--muted);
+                                                                                          margin:0}
+                                                                                          .card{
+                                                                                            background:var(--card);
+                                                                                            border:var(--line);
+                                                                                            border-radius:20px;
+                                                                                            box-shadow:var(--shadow)}
+                                                                                            .steps{
+                                                                                              display:grid;
+                                                                                              grid-template-columns:repeat(3,1fr);
+                                                                                              gap:22px;
+                                                                                              counter-reset:steps}
+                                                                                              .step{
+                                                                                                padding:28px}
+                                                                                                .step:before{
+                                                                                                  counter-increment:steps;
+                                                                                                  content:"0" counter(steps);
+                                                                                                  display:inline-flex;
+                                                                                                  align-items:center;
+                                                                                                  justify-content:center;
+                                                                                                  width:41px;
+                                                                                                  height:41px;
+                                                                                                  border:2px solid;
+                                                                                                  border-radius:50%;
+                                                                                                  background:var(--lime);
+                                                                                                  font-weight:750;
+                                                                                                  margin-bottom:24px}
+                                                                                                  .step h3{
+                                                                                                    font-size:19px;
+                                                                                                    margin:0 0 8px;
+                                                                                                    letter-spacing:-.5px}
+                                                                                                    .step p,.feature p{
+                                                                                                      color:var(--muted);
+                                                                                                      font-size:14px;
+                                                                                                      margin:0}
+                                                                                                      .features{
+                                                                                                        display:grid;
+                                                                                                        grid-template-columns:repeat(4,1fr);
+                                                                                                        gap:20px}
+                                                                                                        .feature{
+                                                                                                          padding:25px 22px;
+                                                                                                          min-height:212px}
+                                                                                                          .feature svg{
+                                                                                                            width:29px;
+                                                                                                            height:29px;
+                                                                                                            margin-bottom:25px;
+                                                                                                            stroke:currentColor;
+                                                                                                            stroke-width:1.7;
+                                                                                                            fill:none;
+                                                                                                            stroke-linecap:round;
+                                                                                                            stroke-linejoin:round}
+                                                                                                            .feature h3{
+                                                                                                              font-size:17px;
+                                                                                                              letter-spacing:-.4px;
+                                                                                                              margin:0 0 8px}
+                                                                                                              .theme-section{
+                                                                                                                padding-top:0}
+                                                                                                                .themes{
+                                                                                                                  display:grid;
+                                                                                                                  grid-template-columns:repeat(3,1fr);
+                                                                                                                  gap:22px}
+                                                                                                                  .theme{
+                                                                                                                    overflow:hidden}
+                                                                                                                    .theme img{
+                                                                                                                      width:100%;
+                                                                                                                      border-bottom:var(--line)}
+                                                                                                                      .theme figcaption{
+                                                                                                                        padding:15px 18px;
+                                                                                                                        display:flex;
+                                                                                                                        justify-content:space-between;
+                                                                                                                        align-items:center;
+                                                                                                                        font-size:14px;
+                                                                                                                        font-weight:750}
+                                                                                                                        .theme figcaption span{
+                                                                                                                          font-weight:400;
+                                                                                                                          font-size:12px;
+                                                                                                                          color:var(--muted)}
+                                                                                                                          figure{
+                                                                                                                            margin:0}
+                                                                                                                            .split{
+                                                                                                                              display:grid;
+                                                                                                                              grid-template-columns:1fr 1.1fr;
+                                                                                                                              gap:60px;
+                                                                                                                              align-items:center}
+                                                                                                                              .split h2{
+                                                                                                                                margin-bottom:22px}
+                                                                                                                                .split p{
+                                                                                                                                  color:var(--muted);
+                                                                                                                                  font-size:16px;
+                                                                                                                                  max-width:470px}
+                                                                                                                                  .split .eyebrow{
+                                                                                                                                    color:var(--ink);
+                                                                                                                                    font-size:12px}
+                                                                                                                                    .image-card{
+                                                                                                                                      overflow:hidden;
+                                                                                                                                      transform:rotate(1.5deg)}
+                                                                                                                                      .image-card img{
+                                                                                                                                        width:100%}
+                                                                                                                                        .list-check{
+                                                                                                                                          list-style:none;
+                                                                                                                                          margin:24px 0 0;
+                                                                                                                                          padding:0;
+                                                                                                                                          font-size:14px;
+                                                                                                                                          font-weight:650}
+                                                                                                                                          .list-check li{
+                                                                                                                                            margin:11px 0;
+                                                                                                                                            display:flex;
+                                                                                                                                            gap:10px}
+                                                                                                                                            .list-check li:before{
+                                                                                                                                              content:"✓";
+                                                                                                                                              display:inline-grid;
+                                                                                                                                              place-items:center;
+                                                                                                                                              border:1.5px solid;
+                                                                                                                                              width:21px;
+                                                                                                                                              height:21px;
+                                                                                                                                              border-radius:50%;
+                                                                                                                                              background:var(--lime);
+                                                                                                                                              line-height:1;
+                                                                                                                                              flex:none}
+                                                                                                                                              .arcade{
+                                                                                                                                                padding-top:30px}
+                                                                                                                                                .arcade .split{
+                                                                                                                                                  grid-template-columns:1.1fr 1fr}
+                                                                                                                                                  .arcade .image-card{
+                                                                                                                                                    transform:rotate(-1.5deg)}
+                                                                                                                                                    .arcade .copy{
+                                                                                                                                                      padding-left:20px}
+                                                                                                                                                      .trust{
+                                                                                                                                                        background:var(--lime);
+                                                                                                                                                        padding:48px;
+                                                                                                                                                        border:var(--line);
+                                                                                                                                                        border-radius:22px;
+                                                                                                                                                        box-shadow:var(--shadow);
+                                                                                                                                                        display:grid;
+                                                                                                                                                        grid-template-columns:1fr 1fr;
+                                                                                                                                                        gap:50px}
+                                                                                                                                                        .trust h2{
+                                                                                                                                                          font-size:42px}
+                                                                                                                                                          .trust p{
+                                                                                                                                                            font-size:14px;
+                                                                                                                                                            max-width:420px;
+                                                                                                                                                            margin-bottom:0}
+                                                                                                                                                            .trust-tags{
+                                                                                                                                                              display:flex;
+                                                                                                                                                              flex-wrap:wrap;
+                                                                                                                                                              align-content:center;
+                                                                                                                                                              gap:12px}
+                                                                                                                                                              .trust-tags span,.trust-tags a{
+                                                                                                                                                                border:2px solid;
+                                                                                                                                                                border-radius:40px;
+                                                                                                                                                                background:var(--card);
+                                                                                                                                                                padding:9px 15px;
+                                                                                                                                                                font-size:13px;
+                                                                                                                                                                font-weight:650}
+                                                                                                                                                                .download-section{
+                                                                                                                                                                  padding-top:95px}
+                                                                                                                                                                  .download-grid{
+                                                                                                                                                                    display:grid;
+                                                                                                                                                                    grid-template-columns:1fr 1fr;
+                                                                                                                                                                    gap:24px}
+                                                                                                                                                                    .download-card{
+                                                                                                                                                                      padding:28px;
+                                                                                                                                                                      min-width:0}
+                                                                                                                                                                      .download-card h3{
+                                                                                                                                                                        font-size:23px;
+                                                                                                                                                                        letter-spacing:-.6px;
+                                                                                                                                                                        margin:0 0 4px}
+                                                                                                                                                                        .download-card p{
+                                                                                                                                                                          font-size:13px;
+                                                                                                                                                                          color:var(--muted);
+                                                                                                                                                                          margin:0 0 22px}
+                                                                                                                                                                          .command{
+                                                                                                                                                                            background:#eeede3;
+                                                                                                                                                                            border:2px solid;
+                                                                                                                                                                            border-radius:12px;
+                                                                                                                                                                            padding:17px;
+                                                                                                                                                                            font-size:12px;
+                                                                                                                                                                            line-height:1.8;
+                                                                                                                                                                            white-space:pre-wrap;
+                                                                                                                                                                            overflow-wrap:anywhere;
+                                                                                                                                                                            user-select:all;
+                                                                                                                                                                            margin:0 0 17px}
+                                                                                                                                                                            .download-tools{
+                                                                                                                                                                              display:flex;
+                                                                                                                                                                              justify-content:space-between;
+                                                                                                                                                                              align-items:center;
+                                                                                                                                                                              gap:15px;
+                                                                                                                                                                              font-size:12px}
+                                                                                                                                                                              .download-tools .button{
+                                                                                                                                                                                font-size:12px;
+                                                                                                                                                                                padding:7px 20px}
+                                                                                                                                                                                .download-bottom{
+                                                                                                                                                                                  display:flex;
+                                                                                                                                                                                  justify-content:space-between;
+                                                                                                                                                                                  align-items:center;
+                                                                                                                                                                                  gap:24px;
+                                                                                                                                                                                  flex-wrap:wrap;
+                                                                                                                                                                                  margin-top:30px;
+                                                                                                                                                                                  padding:25px 0;
+                                                                                                                                                                                  border-bottom:var(--line)}
+                                                                                                                                                                                  .download-bottom p{
+                                                                                                                                                                                    font-size:14px;
+                                                                                                                                                                                    margin:0}
+                                                                                                                                                                                    .play-note{
+                                                                                                                                                                                      margin-top:20px;
+                                                                                                                                                                                      font-size:13px;
+                                                                                                                                                                                      color:var(--muted)}
+                                                                                                                                                                                      .faq{
+                                                                                                                                                                                        max-width:870px;
+                                                                                                                                                                                        margin:auto}
+                                                                                                                                                                                        .faq h2{
+                                                                                                                                                                                          margin-bottom:32px}
+                                                                                                                                                                                          .faq details{
+                                                                                                                                                                                            border-bottom:2px solid;
+                                                                                                                                                                                            padding:20px 0;
+                                                                                                                                                                                            background:var(--paper)}
+                                                                                                                                                                                            summary{
+                                                                                                                                                                                              cursor:pointer;
+                                                                                                                                                                                              font-size:17px;
+                                                                                                                                                                                              font-weight:700;
+                                                                                                                                                                                              padding-right:25px}
+                                                                                                                                                                                              details p{
+                                                                                                                                                                                                font-size:14px;
+                                                                                                                                                                                                color:var(--muted);
+                                                                                                                                                                                                max-width:740px;
+                                                                                                                                                                                                margin-bottom:3px}
+                                                                                                                                                                                                .site-footer{
+                                                                                                                                                                                                  border-top:var(--line);
+                                                                                                                                                                                                  padding-block:30px;
+                                                                                                                                                                                                  display:flex;
+                                                                                                                                                                                                  justify-content:space-between;
+                                                                                                                                                                                                  align-items:center;
+                                                                                                                                                                                                  gap:20px;
+                                                                                                                                                                                                  font-size:12px}
+                                                                                                                                                                                                  .site-footer .brand{
+                                                                                                                                                                                                    font-size:22px}
+                                                                                                                                                                                                    .site-footer .brand img{
+                                                                                                                                                                                                      width:33px;
+                                                                                                                                                                                                      height:33px}
+                                                                                                                                                                                                      .footer-links{
+                                                                                                                                                                                                        display:flex;
+                                                                                                                                                                                                        gap:22px}
+                                                                                                                                                                                                        .privacy{
+                                                                                                                                                                                                          max-width:920px;
+                                                                                                                                                                                                          padding-block:60px 90px}
+                                                                                                                                                                                                          .privacy .intro{
+                                                                                                                                                                                                            font-size:17px}
+                                                                                                                                                                                                            .privacy article{
+                                                                                                                                                                                                              background:var(--card);
+                                                                                                                                                                                                              border:var(--line);
+                                                                                                                                                                                                              border-radius:22px;
+                                                                                                                                                                                                              box-shadow:var(--shadow);
+                                                                                                                                                                                                              padding:45px;
+                                                                                                                                                                                                              margin-top:35px}
+                                                                                                                                                                                                              .privacy h2{
+                                                                                                                                                                                                                font-size:26px;
+                                                                                                                                                                                                                line-height:1.3;
+                                                                                                                                                                                                                margin:40px 0 18px;
+                                                                                                                                                                                                                letter-spacing:-.6px}
+                                                                                                                                                                                                                .privacy p,.privacy li{
+                                                                                                                                                                                                                  font-size:14px}
+                                                                                                                                                                                                                  .privacy li{
+                                                                                                                                                                                                                    margin-bottom:15px}
+                                                                                                                                                                                                                    .privacy code{
+                                                                                                                                                                                                                      background:#efeee3;
+                                                                                                                                                                                                                      padding:1px 4px;
+                                                                                                                                                                                                                      border-radius:4px;
+                                                                                                                                                                                                                      overflow-wrap:anywhere;
+                                                                                                                                                                                                                      font-size:12px}
+                                                                                                                                                                                                                      .privacy .table-wrap{
+                                                                                                                                                                                                                        overflow:auto;
+                                                                                                                                                                                                                        max-width:100%;
+                                                                                                                                                                                                                        border:1.5px solid;
+                                                                                                                                                                                                                        border-radius:10px}
+                                                                                                                                                                                                                        .privacy table{
+                                                                                                                                                                                                                          border-collapse:collapse;
+                                                                                                                                                                                                                          min-width:720px;
+                                                                                                                                                                                                                          font-size:12px;
+                                                                                                                                                                                                                          line-height:1.6}
+                                                                                                                                                                                                                          .privacy th,.privacy td{
+                                                                                                                                                                                                                            padding:14px;
+                                                                                                                                                                                                                            border:1px solid #c9c7bb;
+                                                                                                                                                                                                                            text-align:left;
+                                                                                                                                                                                                                            vertical-align:top}
+                                                                                                                                                                                                                            .privacy th{
+                                                                                                                                                                                                                              background:var(--lime)}
+                                                                                                                                                                                                                              .privacy td:first-child{
+                                                                                                                                                                                                                                font-weight:650}
+                                                                                                                                                                                                                                .privacy td{
+                                                                                                                                                                                                                                  min-width:140px}
+                                                                                                                                                                                                                                  .privacy td:last-child{
+                                                                                                                                                                                                                                    min-width:230px}
+                                                                                                                                                                                                                                    .privacy a{
+                                                                                                                                                                                                                                      overflow-wrap:anywhere}
+                                                                                                                                                                                                                                      .privacy ul{
+                                                                                                                                                                                                                                        padding-left:22px}
+                                                                                                                                                                                                                                        .privacy .updated{
+                                                                                                                                                                                                                                          font-size:13px;
+                                                                                                                                                                                                                                          color:var(--muted);
+                                                                                                                                                                                                                                          margin-top:18px}
+                                                                                                                                                                                                                                          @media(min-width:1000px){
+                                                                                                                                                                                                                                            .hero .actions{
+                                                                                                                                                                                                                                              max-width:420px}
+                                                                                                                                                                                                                                              .hero .button.secondary{
+                                                                                                                                                                                                                                                margin-top:1px}
+                                                                                                                                                                                                                                              }
+                                                                                                                                                                                                                                              @media(max-width:1000px){
+                                                                                                                                                                                                                                                .hero{
+                                                                                                                                                                                                                                                  gap:28px}
+                                                                                                                                                                                                                                                  .hero h1{
+                                                                                                                                                                                                                                                    letter-spacing:-2.5px}
+                                                                                                                                                                                                                                                    .features{
+                                                                                                                                                                                                                                                      grid-template-columns:repeat(2,1fr)}
+                                                                                                                                                                                                                                                      .split{
+                                                                                                                                                                                                                                                        gap:35px}
+                                                                                                                                                                                                                                                        .section-heading p{
+                                                                                                                                                                                                                                                          max-width:300px}
+                                                                                                                                                                                                                                                          .hero .button{
+                                                                                                                                                                                                                                                            font-size:12px;
+                                                                                                                                                                                                                                                            padding:12px 16px}
+                                                                                                                                                                                                                                                            .hero .badge{
+                                                                                                                                                                                                                                                              font-size:8px}
+                                                                                                                                                                                                                                                              .trust{
+                                                                                                                                                                                                                                                                gap:25px;
+                                                                                                                                                                                                                                                                padding:35px}
+                                                                                                                                                                                                                                                                .trust h2{
+                                                                                                                                                                                                                                                                  font-size:35px}
+                                                                                                                                                                                                                                                                }
+                                                                                                                                                                                                                                                                @media(max-width:700px){
+                                                                                                                                                                                                                                                                  .wrap{
+                                                                                                                                                                                                                                                                    width:calc(100% - 36px)}
+                                                                                                                                                                                                                                                                    .site-header{
+                                                                                                                                                                                                                                                                      padding-block:18px;
+                                                                                                                                                                                                                                                                      gap:14px;
+                                                                                                                                                                                                                                                                      align-items:flex-start}
+                                                                                                                                                                                                                                                                      .brand{
+                                                                                                                                                                                                                                                                        font-size:24px}
+                                                                                                                                                                                                                                                                        .brand img{
+                                                                                                                                                                                                                                                                          width:37px;
+                                                                                                                                                                                                                                                                          height:37px}
+                                                                                                                                                                                                                                                                          .site-header nav{
+                                                                                                                                                                                                                                                                            gap:12px;
+                                                                                                                                                                                                                                                                            font-size:11px;
+                                                                                                                                                                                                                                                                            flex-wrap:wrap;
+                                                                                                                                                                                                                                                                            justify-content:flex-end;
+                                                                                                                                                                                                                                                                            max-width:205px}
+                                                                                                                                                                                                                                                                            .nav-download{
+                                                                                                                                                                                                                                                                              padding:4px 10px}
+                                                                                                                                                                                                                                                                              .hero{
+                                                                                                                                                                                                                                                                                grid-template-columns:1fr;
+                                                                                                                                                                                                                                                                                padding-block:45px 57px;
+                                                                                                                                                                                                                                                                                gap:35px}
+                                                                                                                                                                                                                                                                                .hero h1{
+                                                                                                                                                                                                                                                                                  font-size:57px;
+                                                                                                                                                                                                                                                                                  letter-spacing:-3px;
+                                                                                                                                                                                                                                                                                  max-width:450px}
+                                                                                                                                                                                                                                                                                  .hero-sub{
+                                                                                                                                                                                                                                                                                    font-size:17px}
+                                                                                                                                                                                                                                                                                    .hero-art{
+                                                                                                                                                                                                                                                                                      padding:33px 7px 0}
+                                                                                                                                                                                                                                                                                      .screen-note{
+                                                                                                                                                                                                                                                                                        right:7px;
+                                                                                                                                                                                                                                                                                        top:-9px;
+                                                                                                                                                                                                                                                                                        font-size:11px;
+                                                                                                                                                                                                                                                                                        padding:8px 12px}
+                                                                                                                                                                                                                                                                                        .phone{
+                                                                                                                                                                                                                                                                                          border-width:7px;
+                                                                                                                                                                                                                                                                                          border-radius:22px;
+                                                                                                                                                                                                                                                                                          box-shadow:5px 7px 0 #b6b49e}
+                                                                                                                                                                                                                                                                                          .phone img{
+                                                                                                                                                                                                                                                                                            border-radius:12px}
+                                                                                                                                                                                                                                                                                            .screen-caption{
+                                                                                                                                                                                                                                                                                              margin-top:42px;
+                                                                                                                                                                                                                                                                                              font-size:12px}
+                                                                                                                                                                                                                                                                                              .platforms{
+                                                                                                                                                                                                                                                                                                gap:12px;
+                                                                                                                                                                                                                                                                                                flex-wrap:wrap;
+                                                                                                                                                                                                                                                                                                font-size:12px;
+                                                                                                                                                                                                                                                                                                padding-block:17px}
+                                                                                                                                                                                                                                                                                                .platforms span:first-child{
+                                                                                                                                                                                                                                                                                                  width:100%;
+                                                                                                                                                                                                                                                                                                  font-size:10px}
+                                                                                                                                                                                                                                                                                                  .section{
+                                                                                                                                                                                                                                                                                                    padding-block:60px}
+                                                                                                                                                                                                                                                                                                    .section-heading{
+                                                                                                                                                                                                                                                                                                      display:block;
+                                                                                                                                                                                                                                                                                                      margin-bottom:28px}
+                                                                                                                                                                                                                                                                                                      .section-heading p{
+                                                                                                                                                                                                                                                                                                        margin-top:17px;
+                                                                                                                                                                                                                                                                                                        max-width:100%}
+                                                                                                                                                                                                                                                                                                        .section h2{
+                                                                                                                                                                                                                                                                                                          font-size:36px;
+                                                                                                                                                                                                                                                                                                          letter-spacing:-1.7px}
+                                                                                                                                                                                                                                                                                                          .steps{
+                                                                                                                                                                                                                                                                                                            grid-template-columns:1fr;
+                                                                                                                                                                                                                                                                                                            gap:17px}
+                                                                                                                                                                                                                                                                                                            .step{
+                                                                                                                                                                                                                                                                                                              padding:24px;
+                                                                                                                                                                                                                                                                                                              display:grid;
+                                                                                                                                                                                                                                                                                                              grid-template-columns:42px 1fr;
+                                                                                                                                                                                                                                                                                                              column-gap:19px}
+                                                                                                                                                                                                                                                                                                              .step:before{
+                                                                                                                                                                                                                                                                                                                grid-row:1/3;
+                                                                                                                                                                                                                                                                                                                margin:0}
+                                                                                                                                                                                                                                                                                                                .step h3{
+                                                                                                                                                                                                                                                                                                                  font-size:18px}
+                                                                                                                                                                                                                                                                                                                  .features{
+                                                                                                                                                                                                                                                                                                                    gap:15px}
+                                                                                                                                                                                                                                                                                                                    .feature{
+                                                                                                                                                                                                                                                                                                                      padding:20px 17px;
+                                                                                                                                                                                                                                                                                                                      min-height:225px}
+                                                                                                                                                                                                                                                                                                                      .feature h3{
+                                                                                                                                                                                                                                                                                                                        font-size:16px}
+                                                                                                                                                                                                                                                                                                                        .feature p{
+                                                                                                                                                                                                                                                                                                                          font-size:13px}
+                                                                                                                                                                                                                                                                                                                          .feature svg{
+                                                                                                                                                                                                                                                                                                                            margin-bottom:19px}
+                                                                                                                                                                                                                                                                                                                            .themes{
+                                                                                                                                                                                                                                                                                                                              grid-template-columns:1fr;
+                                                                                                                                                                                                                                                                                                                              gap:23px}
+                                                                                                                                                                                                                                                                                                                              .theme-section{
+                                                                                                                                                                                                                                                                                                                                padding-top:0}
+                                                                                                                                                                                                                                                                                                                                .split,.arcade .split{
+                                                                                                                                                                                                                                                                                                                                  grid-template-columns:1fr;
+                                                                                                                                                                                                                                                                                                                                  gap:30px}
+                                                                                                                                                                                                                                                                                                                                  .split .image-card{
+                                                                                                                                                                                                                                                                                                                                    margin:0 4px}
+                                                                                                                                                                                                                                                                                                                                    .arcade{
+                                                                                                                                                                                                                                                                                                                                      padding-top:0}
+                                                                                                                                                                                                                                                                                                                                      .arcade .copy{
+                                                                                                                                                                                                                                                                                                                                        padding-left:0;
+                                                                                                                                                                                                                                                                                                                                        grid-row:1}
+                                                                                                                                                                                                                                                                                                                                        .trust{
+                                                                                                                                                                                                                                                                                                                                          grid-template-columns:1fr;
+                                                                                                                                                                                                                                                                                                                                          padding:27px;
+                                                                                                                                                                                                                                                                                                                                          gap:22px}
+                                                                                                                                                                                                                                                                                                                                          .trust-tags{
+                                                                                                                                                                                                                                                                                                                                            gap:9px}
+                                                                                                                                                                                                                                                                                                                                            .trust-tags span,.trust-tags a{
+                                                                                                                                                                                                                                                                                                                                              font-size:11px;
+                                                                                                                                                                                                                                                                                                                                              padding:7px 11px}
+                                                                                                                                                                                                                                                                                                                                              .download-grid{
+                                                                                                                                                                                                                                                                                                                                                grid-template-columns:1fr}
+                                                                                                                                                                                                                                                                                                                                                .download-card{
+                                                                                                                                                                                                                                                                                                                                                  padding:23px}
+                                                                                                                                                                                                                                                                                                                                                  .download-bottom{
+                                                                                                                                                                                                                                                                                                                                                    align-items:flex-start}
+                                                                                                                                                                                                                                                                                                                                                    .site-footer{
+                                                                                                                                                                                                                                                                                                                                                      align-items:flex-start;
+                                                                                                                                                                                                                                                                                                                                                      flex-wrap:wrap}
+                                                                                                                                                                                                                                                                                                                                                      .footer-links{
+                                                                                                                                                                                                                                                                                                                                                        gap:18px}
+                                                                                                                                                                                                                                                                                                                                                        .privacy{
+                                                                                                                                                                                                                                                                                                                                                          padding-top:35px}
+                                                                                                                                                                                                                                                                                                                                                          .privacy h1{
+                                                                                                                                                                                                                                                                                                                                                            font-size:42px}
+                                                                                                                                                                                                                                                                                                                                                            .privacy article{
+                                                                                                                                                                                                                                                                                                                                                              padding:23px 20px}
+                                                                                                                                                                                                                                                                                                                                                              .privacy h2{
+                                                                                                                                                                                                                                                                                                                                                                font-size:24px}
+                                                                                                                                                                                                                                                                                                                                                                .privacy p,.privacy li{
+                                                                                                                                                                                                                                                                                                                                                                  font-size:13px}
+                                                                                                                                                                                                                                                                                                                                                                  .privacy ul{
+                                                                                                                                                                                                                                                                                                                                                                    padding-left:17px}
+                                                                                                                                                                                                                                                                                                                                                                    .privacy code{
+                                                                                                                                                                                                                                                                                                                                                                      font-size:11px}
+                                                                                                                                                                                                                                                                                                                                                                    }
+                                                                                                                                                                                                                                                                                                                                                                    @media(prefers-reduced-motion:reduce){
+                                                                                                                                                                                                                                                                                                                                                                      html{
+                                                                                                                                                                                                                                                                                                                                                                        scroll-behavior:auto}
+                                                                                                                                                                                                                                                                                                                                                                        *{
+                                                                                                                                                                                                                                                                                                                                                                          transition:none!important}
+                                                                                                                                                                                                                                                                                                                                                                        }
+                                                                                                                                                                                                                                                                                                                                                                        [hidden]{
+                                                                                                                                                                                                                                                                                                                                                                          display:none!important}

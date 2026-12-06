@@ -1,12 +1,262 @@
-<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Sidekick</title><link rel="icon" href="logo.svg">
-<style>body{font-family:system-ui,sans-serif;background:#f8f6ec;color:#111;max-width:720px;margin:40px auto;padding:0 20px}
-code,pre{background:#fffef8;border:2.5px solid #111;border-radius:12px;box-shadow:4px 4px 0 #111;padding:12px;display:block;overflow:auto}
-a.btn{display:inline-block;background:#d4f53c;border:2.5px solid #111;box-shadow:4px 4px 0 #111;border-radius:14px;padding:12px 18px;color:#111;font-weight:700;text-decoration:none}</style>
-<p><img src="logo.svg" width="96" alt=""></p><h1>Sidekick</h1>
-<p>A desk panel for your computer on a spare Android phone. No account, no cloud.</p>
-<h3>1. On your computer</h3><p>macOS / Linux (Terminal):</p>
-<pre>curl -fsSL https://riontuscano.github.io/sidekick-releases/setup.sh | bash</pre>
-<p>Windows (PowerShell):</p><pre>irm https://riontuscano.github.io/sidekick-releases/setup.ps1 | iex</pre>
-<h3>2. On your phone</h3><p><a class="btn" href="https://github.com/Riontuscano/sidekick-releases/releases/latest">Download the Android app</a></p>
-<h3>3. Pair</h3><p>Scan the QR code the setup shows with the phone's camera.</p>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sidekick — Your phone, your PC's sidekick.</title>
+<meta name="description" content="Turn a spare Android phone into a desk panel for your computer. Live stats, music, AI coding controls and 100+ widgets. Free and local.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Sidekick — Your phone, your PC's sidekick.">
+<meta property="og:description" content="A new life for your spare Android phone. A handy desk panel for macOS, Windows and Linux. Free.">
+<meta property="og:image" content="img/dashboard-soft.png">
+<meta name="theme-color" content="#d4f53c">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header wrap"><a class="brand" href="index.html" aria-label="Sidekick home"><img src="logo.svg" width="43" height="43" alt="">Sidekick</a>
+<nav aria-label="Main navigation"><a href="#features">Features</a><a href="#how-it-works">How it works</a><a href="privacy.html">Privacy</a><a class="nav-download" href="#download">Download ↗</a>
+</nav>
+</header>
+<main id="main">
+<section class="hero wrap" aria-labelledby="hero-title">
+<div>
+<p class="eyebrow">Spare phone. New superpowers.</p>
+<h1 id="hero-title">Your phone,<br>your PC's<br><span class="highlight">sidekick.</span>
+</h1>
+<p class="hero-sub">Turn a spare Android phone into a desk panel for your computer. Your stats, music and shortcuts, always within reach.</p>
+<div class="actions"><a class="button" href="#play">Get it on Google Play <span class="badge">Coming soon</span></a><a class="button secondary" href="#download">Download for your computer <span aria-hidden="true">↗</span></a>
+</div>
+<p class="fine">Free forever. No account needed.</p>
+</div>
+<div class="hero-art"><span class="screen-note">That old phone? Keep it.</span>
+<div class="phone"><img src="img/dashboard-soft.webp" width="1600" height="720" alt="Sidekick Soft dashboard with a clock, computer stats, weather and music controls" loading="lazy">
+</div>
+<p class="screen-caption">A little screen. A lot less tab-switching.</p>
+</div>
+</section>
+<div class="platforms wrap"><span>Made for your desk</span><span>macOS</span><span>Windows</span><span>Linux</span><span>Android 8+</span><span>Wi-Fi or USB</span>
+</div>
+<section class="section wrap" id="how-it-works">
+<div class="section-heading">
+<h2>From drawer to desk.<br><span class="highlight">In three steps.</span>
+</h2>
+<p>No special hardware. Just your computer and an Android phone ready for a second act.</p>
+</div>
+<div class="steps">
+<article class="card step">
+<h3>Install on your computer</h3>
+<p>Get the Sidekick agent for macOS, Windows or Linux.</p>
+</article>
+<article class="card step">
+<h3>Install the phone app</h3>
+<p>Give your spare Android a new place on your desk.</p>
+</article>
+<article class="card step">
+<h3>Scan to pair</h3>
+<p>Scan the QR code to connect over Wi-Fi. Prefer a cable? USB works too.</p>
+</article>
+</div>
+</section>
+<section class="section wrap" id="features">
+<div class="section-heading">
+<h2>Keep the useful stuff<br><span class="highlight">off your main screen.</span>
+</h2>
+<p>Build a panel around the way you work, play, and take five.</p>
+</div>
+<div class="features">
+<article class="card feature"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="7" y="7" width="18" height="18" rx="3"/><path d="M12 12h8v8h-8zM11 3v4m10-4v4M11 25v4m10-4v4M3 11h4m-4 10h4m18-10h4m-4 10h4"/></svg>
+<h3>A pulse on your PC</h3>
+<p>Live CPU, GPU, RAM, network and process stats at a glance.</p>
+</article>
+<article class="card feature"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M13 23V7l14-3v16M13 11l14-3"/><ellipse cx="8" cy="24" rx="5" ry="4"/><ellipse cx="22" cy="21" rx="5" ry="4"/></svg>
+<h3>Your music, on tap</h3>
+<p>Play, pause and skip with album art and media controls within reach.</p>
+</article>
+<article class="card feature"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="m11 9-7 7 7 7m10-14 7 7-7 7M18 5l-4 22"/></svg>
+<h3>AI at your side</h3>
+<p>Claude Code and Codex sessions, quotas and permission prompts on your phone.</p>
+</article>
+<article class="card feature"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="5" width="24" height="22" rx="4"/><path d="m10 12 4 4-4 4m8 0h5"/></svg>
+<h3>One-tap shortcuts</h3>
+<p>Launch apps, send keys, mute, lock your computer or turn its screen off.</p>
+</article>
+<article class="card feature"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="6" width="24" height="23" rx="3"/><path d="M10 3v7m12-7v7M4 14h24m-18 6h4m4 0h4m-12 5h4"/></svg>
+<h3>The everyday bits</h3>
+<p>Calendar, weather, GitHub, notes and timers. All with a spot on your desk.</p>
+</article>
+<article class="card feature"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="4" width="10" height="10" rx="2"/><rect x="18" y="4" width="10" height="17" rx="2"/><rect x="4" y="18" width="10" height="10" rx="2"/><path d="M18 26h10"/></svg>
+<h3>Make it your own</h3>
+<p>100+ widgets and a drag-and-drop page designer on your computer.</p>
+</article>
+<article class="card feature"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 16c0-7 22-7 22 0l2 8c1 5-5 5-9-1h-8c-4 6-10 6-9 1zM8 16v6m-3-3h6m11-2h.1m3 4h.1"/></svg>
+<h3>A proper little break</h3>
+<p>Three mini games in Pocket Arcade. A quick reset between the big things.</p>
+</article>
+<article class="card feature"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 11a17 17 0 0 1 22 0M9 16a11 11 0 0 1 14 0m-10 5a5 5 0 0 1 6 0"/><circle cx="16" cy="26" r="1"/></svg>
+<h3>A direct connection</h3>
+<p>Pair over local Wi-Fi with a QR code, or plug in over USB.</p>
+</article>
+</div>
+</section>
+<section class="section theme-section wrap">
+<div class="section-heading">
+<h2>Same sidekick.<br><span class="highlight">Your kind of desk.</span>
+</h2>
+<p>Three themes. Pick the one that feels at home next to your keyboard.</p>
+</div>
+<div class="themes">
+<figure class="card theme"><img src="img/dashboard-pop.webp" loading="lazy" width="1600" height="720" alt="Pop theme dashboard with bright widgets on a dark background">
+<figcaption>Pop <span>After-hours energy</span>
+</figcaption>
+</figure>
+<figure class="card theme"><img src="img/dashboard-soft.webp" loading="lazy" width="1600" height="720" alt="Soft theme dashboard with cream cards and lime accents">
+<figcaption>Soft <span>A little sunny side</span>
+</figcaption>
+</figure>
+<figure class="card theme"><img src="img/dashboard-matrix.webp" loading="lazy" width="1600" height="720" alt="Dot Matrix theme dashboard with a monochrome pixel style">
+<figcaption>Dot Matrix <span>Back to the pixels</span>
+</figcaption>
+</figure>
+</div>
+</section>
+<section class="section wrap">
+<div class="split">
+<div>
+<p class="eyebrow">For the AI-assisted desk</p>
+<h2>Keep the code flowing.<br><span class="highlight">Stay in the loop.</span>
+</h2>
+<p>See what Claude Code and Codex are up to without hunting for the right terminal. When they need your permission, your sidekick is ready.</p>
+<ul class="list-check">
+<li>See active AI coding sessions</li>
+<li>Check usage quotas at a glance</li>
+<li>Allow or deny permission prompts from your phone</li>
+</ul>
+</div>
+<figure class="card image-card"><img src="img/ai-quotas.webp" loading="lazy" width="1600" height="720" alt="Sidekick AI coding dashboard showing usage quotas and coding sessions">
+</figure>
+</div>
+</section>
+<section class="section arcade wrap">
+<div class="split">
+<figure class="card image-card"><img src="img/arcade.webp" loading="lazy" width="1600" height="720" alt="Pocket Arcade game selection on the Sidekick phone panel">
+</figure>
+<div class="copy">
+<p class="eyebrow">Permission to take five</p>
+<h2>Even your sidekick<br>has a <span class="highlight">play button.</span>
+</h2>
+<p>Pocket Arcade puts three mini games on your desk. Take a quick break while the build runs. Your high score can wait. Probably.</p>
+</div>
+</div>
+</section>
+<section class="section wrap" aria-labelledby="trust-title">
+<div class="trust">
+<div>
+<p class="eyebrow">Your desk. Your data.</p>
+<h2 id="trust-title">A sidekick.<br>Without the baggage.</h2>
+<p>Your computer-to-phone connection stays local over Wi-Fi or USB. Sidekick runs no cloud service and collects no telemetry. Updates and online widgets can contact third-party services; every connection is documented.</p>
+</div>
+<div class="trust-tags"><span>No account</span><span>No cloud</span><span>No telemetry</span><span>Local Wi-Fi only, or USB</span><span>Free &amp; MIT licensed</span><span>One-command uninstall</span><a href="privacy.html">Open about every connection ↗</a>
+</div>
+</div>
+</section>
+<section class="section download-section wrap" id="download">
+<div class="section-heading">
+<h2>Meet your new<br><span class="highlight">desk companion.</span>
+</h2>
+<p>Start with the computer agent, then add the Android app. Pick your platform below.</p>
+</div>
+<div class="download-grid">
+<article class="card download-card">
+<h3>macOS &amp; Linux</h3>
+<p>Open Terminal and run:</p>
+<pre class="command"><code id="unix-command">curl -fsSL https://riontuscano.github.io/sidekick-releases/setup.sh | bash</code>
+</pre>
+<div class="download-tools"><button class="button copy" data-copy="unix-command" hidden>Copy command</button><a href="https://github.com/Riontuscano/sidekick-releases/blob/main/setup.sh">Read the script first ↗</a>
+</div>
+</article>
+<article class="card download-card">
+<h3>Windows</h3>
+<p>Open PowerShell and run:</p>
+<pre class="command"><code id="windows-command">irm https://riontuscano.github.io/sidekick-releases/setup.ps1 | iex</code>
+</pre>
+<div class="download-tools"><button class="button copy" data-copy="windows-command" hidden>Copy command</button><a href="https://github.com/Riontuscano/sidekick-releases/blob/main/setup.ps1">Read the script first ↗</a>
+</div>
+</article>
+</div>
+<div class="download-bottom">
+<div><strong>Next, give your phone its new job.</strong>
+<p>Get the Android APK from the latest release.</p>
+</div>
+<div class="actions"><a class="button" href="https://github.com/Riontuscano/sidekick-releases/releases/latest">Download Android APK ↗</a><a class="button secondary" href="https://github.com/Riontuscano/sidekick-releases/releases/latest">All downloads ↗</a>
+</div>
+</div>
+<p class="play-note" id="play">Google Play is coming soon. Until then, install the Android APK from GitHub Releases.</p>
+<p id="copy-status" role="status" aria-live="polite">
+</p>
+</section>
+<section class="section wrap">
+<div class="faq">
+<p class="eyebrow">A few things to know</p>
+<h2>Good questions.</h2>
+<details>
+<summary>Is it safe?</summary>
+<p>Sidekick has no account, telemetry or cloud service of its own. Paired Wi-Fi connections use a pinned certificate and a key. Some features contact external services, all listed in the <a href="privacy.html">privacy policy</a>. Review the source and installer before running it.</p>
+</details>
+<details>
+<summary>What does the installer do?</summary>
+<p>It downloads and installs the computer agent from GitHub Releases. When required dependencies are missing, it asks before installing them. You can read the platform's setup script in the download section before running it.</p>
+</details>
+<details>
+<summary>Does it need admin access?</summary>
+<p>Some setup steps or dependencies may request administrator permission. Only approve prompts you understand. Access to certain system metrics can also depend on your operating system's permissions.</p>
+</details>
+<details>
+<summary>Which phones work?</summary>
+<p>An Android phone running Android 8 or later. A spare phone and a place to prop it up are all you need.</p>
+</details>
+<details>
+<summary>Do I need developer mode?</summary>
+<p>No. Scan the pairing QR code to connect over Wi-Fi. USB is optional and uses Android debugging, which requires developer options and USB debugging.</p>
+</details>
+<details>
+<summary>How do I uninstall it?</summary>
+<p>Use the computer agent's platform uninstall script: <code>scripts/uninstall.sh</code> for macOS/Linux or <code>scripts/uninstall.ps1</code> for Windows. Add <code>--purge</code> or <code>-Purge</code>, respectively, to also remove settings, pushed data and logs. Uninstall the Android app normally to clear its data.</p>
+</details>
+<details>
+<summary>Is it really free?</summary>
+<p>Yes. Sidekick is free: no subscription, no ads and no account.</p>
+</details>
+<details>
+<summary>Does it work with Windows and Linux?</summary>
+<p>Yes. The computer agent supports Windows, Linux and macOS. Available controls and hardware metrics can vary by platform.</p>
+</details>
+</div>
+</section>
+</main>
+<footer class="site-footer wrap"><a class="brand" href="index.html"><img src="logo.svg" width="33" height="33" alt="">Sidekick</a><span>© 2026 Sidekick. A second act for your spare phone.</span>
+<div class="footer-links"><a href="privacy.html">Privacy</a><a href="https://github.com/Riontuscano/sidekick-releases">GitHub ↗</a><span>MIT</span>
+</div>
+</footer>
+<script>
+for (const button of document.querySelectorAll('[data-copy]')) {
+  button.hidden = false;
+  button.addEventListener('click', async () => {
+    const command = document.getElementById(button.dataset.copy);
+    try {
+      await navigator.clipboard.writeText(command.textContent);
+      document.getElementById('copy-status').textContent = 'Command copied. Paste it into your terminal when ready.';
+    } catch {
+      const selection = window.getSelection();
+      const range = document.createRange();
+      range.selectNodeContents(command);
+      selection.removeAllRanges();
+      selection.addRange(range);
+      document.getElementById('copy-status').textContent = 'Command selected. Press Ctrl+C or Command+C to copy.';
+    }
+  });
+}
+</script>
+</body>
+</html>

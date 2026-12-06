@@ -1,0 +1,236 @@
+<!doctype html><html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>Privacy policy — Sidekick</title>
+<meta name="description" content="Every connection Sidekick makes, what stays on your devices, and how to control online features.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Privacy policy — Sidekick">
+<meta property="og:description" content="No accounts, no telemetry, and a clear list of every connection.">
+<meta property="og:image" content="img/dashboard-soft.png">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header class="site-header wrap"><a class="brand" href="index.html"><img src="logo.svg" width="43" height="43" alt="">Sidekick</a>
+<nav aria-label="Main navigation"><a href="index.html#features">Features</a><a href="index.html#download" class="nav-download">Download ↗</a>
+</nav>
+</header>
+<main class="privacy wrap" id="main">
+<p class="eyebrow">Your desk. Your data.</p>
+<h1>Privacy, in plain sight.</h1>
+<p class="intro">Every connection. What leaves your devices. And how to turn it off.</p>
+<article aria-label="Sidekick privacy policy">
+<p>Sidekick has no accounts, no servers of its own, no telemetry, no analytics and no crash reporting. The project never receives any data from you. This page lists every place the agent (on your computer) and the Android app (on your phone) connect to, so you can see exactly what leaves your machine and turn it off.</p>
+<p>Last updated: 6 December 2026</p>
+<h2>What stays on your devices</h2>
+<ul>
+<li><strong>Settings and layouts</strong>: <code>config.json</code> in <code>%APPDATA%\PhoneKit</code> (Windows), <code>~/.config/PhoneKit</code> (Linux) or <code>~/Library/Application Support/PhoneKit</code> (macOS), plus <code>data.json</code> (pushed values and notifications) next to it. On macOS and Linux these files are readable only by your user (0600).</li>
+<li><strong>Discord login</strong>: if you use the Discord widget, <code>discord-token.json</code> next to <code>config.json</code> holds the access and refresh token Discord gave Sidekick (on macOS and Linux readable only by your user).</li>
+<li><strong>Last Claude quota reading</strong>: <code>claude-quota.json</code> next to the log (usage percentages and reset times, no token), so the panel can show the last values after a restart, and <code>claude-quota-schedule.json</code> (when the next check may run, the last error message and, after Anthropic refused a token, a 16-character hash of that token, never the token itself), so a restart doesn&#x27;t ask Anthropic again sooner than it should.</li>
+<li><strong>Log</strong>: <code>agent.log</code> in <code>%LOCALAPPDATA%\PhoneKit</code> (Windows), <code>~/.local/share/PhoneKit</code> (Linux) or <code>~/Library/Application Support/PhoneKit</code> (macOS).</li>
+<li><strong>Phone app</strong>: caches (weather, rates, widget state) in its own app storage. The app asks for <code>INTERNET</code> and <code>VIBRATE</code>, and for the microphone (<code>RECORD_AUDIO</code>) only when a Dictation widget&#x27;s button is tapped for the first time.</li>
+<li><strong>Computer data shown on the panel</strong> (CPU, GPU, memory, disks, processes, media, volume, AI coding sessions and quotas, Docker / Podman, OBS) is read locally and goes only to your phone: over the USB cable (<code>adb reverse</code> to <code>127.0.0.1</code>) or, after pairing, over Wi-Fi / Tailscale with a pinned certificate and a key. On Linux, an Intel GPU&#x27;s load comes from the GPU usage counters in other processes&#x27; <code>/proc/&lt;pid&gt;/fdinfo</code> (the counters only, nothing those programs draw or compute); processes of other users are read only when Linux allows the agent to read them (normally as root or with <code>CAP_SYS_PTRACE</code>).</li>
+<li><strong>Claude Code conversation</strong> (off by default): with Settings › Claude Code › &quot;Show the conversation on the phone&quot; on, tapping a Claude Code session in the sessions widget asks the agent for its last 30 messages (your prompts and Claude&#x27;s replies, each cut at 4000 characters) and its last 12 steps. The agent reads them from that chat&#x27;s file in <code>~/.claude/projects</code> and sends them only to your phone, only for a session that is running, and only while the details are open. A step is the tool name plus a file name, the program a command starts with (never the command line) or a web host; tool output, thinking and file contents are never sent. Nothing is stored on the phone or the computer. With the switch off the agent refuses the request and no prompt or reply text is sent.</li>
+<li><strong>Cursor sessions</strong> (off by default; <strong>Settings › General › Cursor sessions</strong>): while enabled, the agent scans recent <code>*.jsonl</code> files under <code>~/.cursor/projects/*/agent-transcripts</code> (about every 30 seconds for discovery) and reads a bounded tail of each file to parse the last record&#x27;s <code>role</code> in memory. Only that role and the file times are kept for the panel; chat text is never shown, stored or sent. Project labels use the folder basename from Cursor&#x27;s <code>workspaceStorage/*/workspace.json</code> <code>folder</code> URI (cached about a minute), sent to the phone as the session&#x27;s project name over the same local USB / paired Wi-Fi link as other panel data. Turning the setting off stops the scan.</li>
+<li><strong>Claude Code chat titles</strong> (off by default): with Settings › Claude Code › &quot;Show Claude Code chat titles on the phone&quot; on, the sessions widget shows each chat&#x27;s title, the name you gave it or the one Claude Code wrote, which it often draws from your first prompt. The agent reads only the title records at the end of the chat&#x27;s file in <code>~/.claude/projects</code>, never the prompts, replies or tool arguments, and sends the title only to your phone, like the rest of this list. With the switch off the file is not opened and no title is sent.</li>
+<li><strong>Sound for the Spectrum bars widget</strong> (Windows): while an enabled page with the widget is on the phone&#x27;s screen, the agent captures what the default output device plays, analyzes it in memory and sends only 48 loudness levels per frame to the phone. Audio is never stored or sent; capture stops a few seconds after the widget leaves the screen, and removing the widget or turning its page off turns it off.</li>
+<li><strong>Mouse control for the Trackpad widget</strong>: touches and scroll gestures are sent directly from the phone to the agent on your computer (over USB or pinned-TLS Wi-Fi) to control the cursor and scroll. No mouse or gesture data is ever recorded, stored or sent outside your local connection. It is active only while an enabled page contains the Trackpad widget with <strong>Allow controlling the mouse from the phone</strong> enabled (off by default).</li>
+<li><strong>Local services</strong>: LibreHardwareMonitor&#x27;s web server (<code>127.0.0.1:8085</code>), a running Antigravity language server (loopback, over HTTP or HTTPS), the Docker / Podman socket, OBS WebSocket and the Discord desktop app&#x27;s local connection (a named pipe or socket on this computer) are local connections.</li>
+</ul>
+<p><a href="https://github.com/Riontuscano/sidekick-releases/blob/main/scripts/uninstall.ps1"><code>scripts/uninstall.ps1 -Purge</code></a> and <a href="https://github.com/Riontuscano/sidekick-releases/blob/main/scripts/uninstall.sh"><code>scripts/uninstall.sh --purge</code></a> remove the agent together with its settings, pushed data and log (without the switch, settings are kept). Uninstalling the Android app removes everything on the phone.</p>
+<h2>Connections made by default</h2>
+<p>Each of these servers sees your IP address, like any web request. Sidekick sends none of them an identifier for you or your devices, with one exception: the update check can retry with your GitHub CLI token (see below), which identifies your GitHub account to GitHub.</p>
+<div class="table-wrap" role="region" aria-label="Default connections" tabindex="0">
+<table>
+<thead>
+<tr>
+<th scope="col">What</th>
+<th scope="col">Where</th>
+<th scope="col">What is sent</th>
+<th scope="col">How to turn it off</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Update check</td>
+<td><code>api.github.com</code> (release info), <code>github.com</code> (downloads)</td>
+<td>The repository name; with <code>gh</code> signed in and only when GitHub turns away an anonymous request, your GitHub CLI token, to <code>api.github.com</code> only</td>
+<td><strong>Settings › General › Updates › Install new releases automatically</strong> turns off installing. The check every 6 hours stays; it sends nothing about you</td>
+</tr>
+<tr>
+<td>Network latency (ping metric, &quot;ping high&quot; rule)</td>
+<td><code>1.1.1.1</code> (Cloudflare DNS) by default, an ICMP echo every 5 seconds</td>
+<td>An empty ping packet</td>
+<td>From 0.9.6: empty <strong>Settings › General › Ping</strong>, or enter another host. 0.9.5 and earlier: not switchable; block ICMP to <code>1.1.1.1</code> in your firewall</td>
+</tr>
+<tr>
+<td>Weather (phone)</td>
+<td><code>api.open-meteo.com</code>, every 15 minutes</td>
+<td>The coordinates of the city you chose (Tallinn by default), and the forecast model when one is picked in <strong>Settings › General › Weather</strong>
+</td>
+<td>From 0.9.6: asked only while a page has a widget that shows the weather (weather, forecast, sun &amp; moon, a clock with its weather line, or a Custom HTML widget, which gets the weather too); remove those, or turn off the clock&#x27;s weather line. 0.9.5 and earlier: asked while the panel runs; choose a city you are comfortable sharing in <strong>Settings › General › Weather</strong>
+</td>
+</tr>
+<tr>
+<td>Air quality widget (phone)</td>
+<td><code>air-quality-api.open-meteo.com</code>, while the widget is on a page</td>
+<td>The same coordinates</td>
+<td>Remove the widget</td>
+</tr>
+<tr>
+<td>City search (settings page)</td>
+<td><code>geocoding-api.open-meteo.com</code>
+</td>
+<td>The city name you type, only when you search</td>
+<td>Don&#x27;t search</td>
+</tr>
+<tr>
+<td>Claude quota</td>
+<td><code>api.anthropic.com/api/oauth/usage</code>, every 3 minutes after a successful check (sooner after a failed one, as often as every 30 seconds while the network is down; less often when Anthropic asks it to wait; agents running on this computer share one schedule) while Claude Code is signed in on this computer, whether or not a page shows a quota widget</td>
+<td>The OAuth token Claude Code stores in <code>~/.claude/.credentials.json</code>, or on macOS, when that file doesn&#x27;t exist, the &quot;Claude Code-credentials&quot; item from the default keychain search list (normally the login Keychain), read with <code>security find-generic-password</code>; read-only, Sidekick never refreshes it. Only the Claude Code command-line sign-in is used; the Claude Desktop app&#x27;s own sign-in is never read</td>
+<td>No switch yet: it stops when Claude Code is signed out on this computer</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h2>Connections made only when you use a feature</h2>
+<div class="table-wrap" role="region" aria-label="Feature connections" tabindex="0">
+<table>
+<thead>
+<tr>
+<th scope="col">Feature</th>
+<th scope="col">Where</th>
+<th scope="col">What is sent</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Discord widget</td>
+<td><code>discord.com/api/oauth2/token</code>, once at login and when the token needs renewing; <code>cdn.discordapp.com</code>, once per server icon and avatar shown (the agent fetches them, the phone never contacts Discord; the rest goes through the Discord app on this PC, locally). Turn off in <strong>Settings › General › Discord</strong>
+</td>
+<td>The application&#x27;s client ID and secret, and the one-time login code or the saved refresh token; for images only the image&#x27;s id and hash, which Discord already knows</td>
+</tr>
+<tr>
+<td>GitHub widget</td>
+<td><code>api.github.com</code>, through your own GitHub CLI (<code>gh</code>)</td>
+<td>Whatever <code>gh</code> sends with its own sign-in</td>
+</tr>
+<tr>
+<td>Hacker News widget (phone)</td>
+<td><code>hacker-news.firebaseio.com</code>
+</td>
+<td>Nothing but the request</td>
+</tr>
+<tr>
+<td>Exchange rates widget (phone)</td>
+<td><code>api.frankfurter.dev</code>
+</td>
+<td>The currencies you chose</td>
+</tr>
+<tr>
+<td>Crypto widget (phone)</td>
+<td><code>api.coingecko.com</code>
+</td>
+<td>The coins and currency you chose</td>
+</tr>
+<tr>
+<td>Internet radio</td>
+<td><code>*.api.radio-browser.info</code>, <code>opml.radiotime.com</code>, the station&#x27;s own stream server and logo host</td>
+<td>Station searches, the station you play and its logo request</td>
+</tr>
+<tr>
+<td>Spotify control</td>
+<td><code>accounts.spotify.com</code>, <code>api.spotify.com</code>
+</td>
+<td>Your own Spotify app&#x27;s client ID and the sign-in you approve; the token is saved in <code>config.json.spotify.json</code> next to your settings</td>
+</tr>
+<tr>
+<td>Spotify queue covers (phone)</td>
+<td><code>i.scdn.co</code>, while a Spotify queue widget shows covers. Turn off with the widget&#x27;s <strong>Show covers</strong> option</td>
+<td>The request for each cover image</td>
+</tr>
+<tr>
+<td>Pairing over Wi-Fi without USB</td>
+<td><code>riontuscano.github.io</code> (the page the QR code opens), then your computer</td>
+<td>GitHub Pages serves the page and sees your IP address; the pairing details are after <code>#</code> in the link, which browsers never send, and the page removes them from the history. The phone then sends the one-time code only to your computer, over TLS pinned to its certificate</td>
+</tr>
+<tr>
+<td>Calendars</td>
+<td>The iCal addresses you add</td>
+<td>The request to that address</td>
+</tr>
+<tr>
+<td>Dictation widget</td>
+<td>Only while you hold a dictation open (the microphone button is red, at most a minute): the phone&#x27;s own speech recognizer hears you. On most phones that is Google&#x27;s, which may send the audio to Google. With the widget&#x27;s <strong>Recognize on the phone only</strong> option the app uses Android&#x27;s on-device recognizer, which keeps the audio on the phone; that needs Android 12 or later and the offline language, and on older Android the option refuses to listen rather than fall back. The recognized text goes from the phone to the agent and is typed into the app in front if the widget&#x27;s <strong>Type the text on the computer</strong> option is on (off by default). Neither the audio nor the text is stored or logged by Sidekick. Android asks for the microphone the first time the button is tapped; you can take it back in Android&#x27;s app settings</td>
+<td>Google (or your phone&#x27;s recognizer), only while dictating; nothing with on-device recognition</td>
+</tr>
+<tr>
+<td>App console widget</td>
+<td>Nothing. On Windows the agent reads the process name of the focused window to pick the matching app profile; that name stays on the computer, and the phone only gets the profile&#x27;s name and key labels (a key without a label shows its keys, such as ctrl+z). With the widget&#x27;s <strong>Send keys to the computer</strong> option on (off by default), a tap sends the profile&#x27;s id and the key&#x27;s slot, and the agent presses the keys only if the app in front still matches that profile</td>
+<td>Nothing</td>
+</tr>
+<tr>
+<td>News feeds widget</td>
+<td>The RSS and Atom addresses you add in <strong>Settings › General</strong>, fetched by the agent at most every 15 minutes and only while a page shows the widget; the phone never contacts the feed sites. With the widget&#x27;s <strong>Open articles on the PC</strong> option on (off by default), tapping a headline opens its article in the computer&#x27;s browser. Turn the requests off by removing the feeds in <strong>Settings › General › News feeds</strong>, or the widget from your pages</td>
+<td>The request to that address, with the feed&#x27;s last <code>ETag</code> / <code>Last-Modified</code> so an unchanged feed is not sent again</td>
+</tr>
+<tr>
+<td>Home Assistant</td>
+<td>Your Home Assistant server</td>
+<td>The access token you enter</td>
+</tr>
+<tr>
+<td>Image widget</td>
+<td>The image address you enter</td>
+<td>The request to that address</td>
+</tr>
+<tr>
+<td>Camera widget</td>
+<td>The RTSP cameras you add in <strong>Settings › General › Cameras</strong>, pulled by ffmpeg on this computer only while an enabled page shows a Camera widget for them, and stopped a few seconds after it leaves the screen. The phone gets JPEG pictures (5 a second by default, 1 to 10 per camera) over USB or the paired Wi-Fi link and never contacts the camera. The addresses, with the user names and passwords in them, stay in <code>config.json</code> and never go to the phone, but while a camera runs its address is visible in this computer&#x27;s process list (ffmpeg&#x27;s command line). The pictures are not stored, and the log names the camera, never its address</td>
+<td>The camera&#x27;s own RTSP login and stream requests</td>
+</tr>
+<tr>
+<td>Photo frame widget</td>
+<td>Nothing outside your network: the photos in the folder you choose in <strong>Settings › General</strong> go from the agent to the phone over USB or the paired Wi-Fi link (on Windows and macOS large JPEG and PNG photos are scaled down first), one at a time and only while an enabled page shows the widget. Clearing the folder setting or removing the widget stops it, and clearing the folder also deletes the scaled copies. Photos that are only in the cloud (OneDrive Files On-Demand and the like) are skipped, so nothing is downloaded for the slideshow</td>
+<td>Nothing</td>
+</tr>
+<tr>
+<td>Album art on Linux</td>
+<td>The artwork address your music player reports</td>
+<td>The request to that address</td>
+</tr>
+<tr>
+<td>OSC controls (Control Deck)</td>
+<td>The OSC host and port you configure, over UDP</td>
+<td>The control value</td>
+</tr>
+<tr>
+<td>Antigravity quota through its CLI</td>
+<td>Whatever the Antigravity CLI contacts with its own sign-in (Sidekick only starts it)</td>
+<td>Decided by the CLI</td>
+</tr>
+<tr>
+<td>Webhooks</td>
+<td>Inbound only: scripts and services you set up post to the agent</td>
+<td>Nothing is sent out</td>
+</tr>
+<tr>
+<td>Setup scripts (<code>setup.ps1</code>, <code>setup.sh</code>), when you run them</td>
+<td><code>raw.githubusercontent.com</code> (the script), <code>api.github.com</code> and <code>github.com</code> (release info and downloads); only for what is missing and after asking: winget, Homebrew or your distribution&#x27;s package servers, or <code>dl.google.com</code> (adb)</td>
+<td>The requests themselves; nothing about you or the computer. With <code>gh</code> 2.93.0 or later signed in, the GitHub CLI checks the build provenance with its own sign-in, which also contacts <code>tuf-repo.github.com</code> and Sigstore&#x27;s servers (<code>tuf-repo-cdn.sigstore.dev</code>)</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>When the phone has no internet connection of its own, the agent can fetch the public widget feeds above (Open-Meteo, Hacker News, Frankfurter, CoinGecko) on its behalf. Only those hosts are allowed, and the same data is sent.</p>
+<p>Third-party services have their own privacy policies; Sidekick does not control what they log.</p>
+<h2>Contact</h2>
+<p>Questions or concerns: open an issue at <a href="https://github.com/Riontuscano/sidekick-releases/issues">https://github.com/Riontuscano/sidekick-releases/issues</a>, or for anything sensitive see <a href="https://github.com/Riontuscano/sidekick-releases/blob/main/SECURITY.md">SECURITY.md</a>.</p>
+<p>Questions: open an issue at <a href="https://github.com/Riontuscano/sidekick-releases/issues">https://github.com/Riontuscano/sidekick-releases/issues</a>.</p>
+</article>
+</main>
+<footer class="site-footer wrap"><a class="brand" href="index.html"><img src="logo.svg" width="33" height="33" alt="">Sidekick</a><span>© 2026 Sidekick</span>
+<div class="footer-links"><a href="privacy.html">Privacy</a><a href="https://github.com/Riontuscano/sidekick-releases">GitHub ↗</a><span>MIT</span>
+</div>
+</footer>
+</body></html>
