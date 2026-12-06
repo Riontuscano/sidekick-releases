@@ -464,7 +464,7 @@ main() {
     shift
   done
 
-  printf '\n%sPhoneKit setup%s\n' "$c_step" "$c_off"
+  printf '\n%sSidekick setup%s\n' "$c_step" "$c_off"
   if [ "$dry" = 1 ]; then printf '%sDry run: downloads and checks everything, changes nothing.%s\n' "$c_warn" "$c_off"; fi
 
   step 'Checking this computer'
