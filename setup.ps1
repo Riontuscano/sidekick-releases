@@ -137,6 +137,7 @@ function Test-Provenance([string]$File) {
     }
     $result = Invoke-Native $gh.Source @('attestation', 'verify', $File, '--repo', $Repo)
     if ($result.Code -eq 0) { Write-Ok "$(Split-Path $File -Leaf) was built by this repository's release workflow (GitHub attestation)" }
+    elseif (($result.Output -join ' ') -match 'HTTP 404|no attestations found') { Write-Info 'Build provenance not published for this release; the SHA-256 checksum above was verified.' }
     elseif (($result.Output -join ' ') -match 'unknown command') { Write-Info 'Build provenance not checked: this GitHub CLI is too old for "gh attestation".' }
     else { throw "The build provenance of $(Split-Path $File -Leaf) could not be verified; nothing was installed.`n$($result.Output -join "`n")" }
 }
