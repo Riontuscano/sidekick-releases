@@ -135,9 +135,9 @@ check_provenance() {
     ok "$(basename "$1") was built by this repository's release workflow (GitHub attestation)"
   elif printf '%s' "$out" | grep -qi 'unknown command'; then
     info 'Build provenance not checked: this GitHub CLI is too old for "gh attestation".'
-  elif printf '%s' "$out" | grep -qiE 'HTTP 404|no attestations found'; then
-    # releases built outside GitHub Actions carry no attestation at all; one that exists but does not match still stops
-    info "Build provenance not published for this release; the SHA-256 checksum above was verified."
+  elif printf '%s' "$out" | grep -qiE 'HTTP 404|no attestations found' && case "$(basename "$1")" in *-0.1.0-*) true ;; *) false ;; esac; then
+    # only 0.1.0 was built outside GitHub Actions; any later release without an attestation still stops here
+    caution "Build provenance not published for release 0.1.0; the SHA-256 checksum above was verified."
   else
     die "the build provenance of $(basename "$1") could not be verified; nothing was installed. $out"
   fi
