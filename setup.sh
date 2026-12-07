@@ -19,7 +19,7 @@
 set -euo pipefail
 
 repo="Riontuscano/sidekick-releases"
-package="app.phonekit.deskpanel"
+package="app.sidekick.panel"
 settings_url="http://127.0.0.1:8765"
 
 yes=0; phone=1; serial=""; autostart=1; start=1; extras=1; version=""; dry=0
@@ -118,6 +118,15 @@ version_ge() { # version_ge 2.93.1 2.93.0 -> 0 when the first is at least the se
   return 0
 }
 
+# Release 0.1.0 was built before the release workflow published attestations. Its files are accepted without one only
+# when they are byte-for-byte these builds (hashes pinned here, not taken from the release, which could be replaced).
+pinned_unattested() {
+  case "$1" in
+    a5acb5f8939786acd1d286105b1997ef7fc4161cccb21724f26451ef7477127e|acfcf59347892cd883fab8af684a0d805a8dd3468be4a839b057f6f46457583f|29a0e34fe36094aac3ff7f757d0f4045659de2c0ca41de62218c4704ad07cf46|3d0e8f4dae3c8c20d2562a94cdee9e4ab314e2712d0e772f0c8f30762ed7cf8d|f7699126e45c0602a4ce29462742d5c968a897b23ee311b6b20448b6a6d7eee5|6676e145357ffb91a3b6cbc543c839422f68409b6511e1cb83795ddb8071550b) true ;;
+    *) false ;;
+  esac
+}
+
 check_provenance() {
   local out ghv
   if ! have gh || ! gh auth status >/dev/null 2>&1; then
@@ -135,9 +144,9 @@ check_provenance() {
     ok "$(basename "$1") was built by this repository's release workflow (GitHub attestation)"
   elif printf '%s' "$out" | grep -qi 'unknown command'; then
     info 'Build provenance not checked: this GitHub CLI is too old for "gh attestation".'
-  elif printf '%s' "$out" | grep -qiE 'HTTP 404|no attestations found' && case "$(basename "$1")" in *-0.1.0-*) true ;; *) false ;; esac; then
-    # only 0.1.0 was built outside GitHub Actions; any later release without an attestation still stops here
-    caution "Build provenance not published for release 0.1.0; the SHA-256 checksum above was verified."
+  elif printf '%s' "$out" | grep -qiE 'HTTP 404|no attestations found' && pinned_unattested "$(sha256_of "$1" | tr 'A-F' 'a-f')"; then
+    # only the pinned 0.1.0 builds may lack an attestation; anything else without one still stops here
+    caution "Build provenance not published for release 0.1.0; the file matches the 0.1.0 build pinned in this script."
   else
     die "the build provenance of $(basename "$1") could not be verified; nothing was installed. $out"
   fi
@@ -442,7 +451,7 @@ install_phone_app() { # install_phone_app apk serial -> 0 when installed
     *) caution "The app could not be installed: $(printf '%s' "$out" | tr '\n' ' ')"; return 1 ;;
   esac
   ok 'Sidekick app installed on the phone'
-  "$adb" -s "$device" shell am start -n "$package/.MainActivity" >/dev/null 2>&1 || true
+  "$adb" -s "$device" shell am start -n "$package/app.phonekit.deskpanel.MainActivity" >/dev/null 2>&1 || true
   return 0
 }
 

@@ -49,7 +49,7 @@ param(
 )
 
 $Repo = 'Riontuscano/sidekick-releases'
-$Package = 'app.phonekit.deskpanel'
+$Package = 'app.sidekick.panel'
 $SettingsUrl = 'http://127.0.0.1:8765'
 
 function Write-Step([string]$Text) { Write-Host ''; Write-Host "==> $Text" -ForegroundColor Cyan }
@@ -122,6 +122,17 @@ function Assert-Checksum([string]$File, [string]$SumsFile) {
     Write-Ok "$name matches the release checksum"
 }
 
+# Release 0.1.0 was built before the release workflow published attestations. Its files are accepted without one only
+# when they are byte-for-byte these builds (hashes pinned here, not taken from the release, which could be replaced).
+$PinnedUnattested = @(
+    'a5acb5f8939786acd1d286105b1997ef7fc4161cccb21724f26451ef7477127e',
+    'acfcf59347892cd883fab8af684a0d805a8dd3468be4a839b057f6f46457583f',
+    '29a0e34fe36094aac3ff7f757d0f4045659de2c0ca41de62218c4704ad07cf46',
+    '3d0e8f4dae3c8c20d2562a94cdee9e4ab314e2712d0e772f0c8f30762ed7cf8d',
+    'f7699126e45c0602a4ce29462742d5c968a897b23ee311b6b20448b6a6d7eee5',
+    '6676e145357ffb91a3b6cbc543c839422f68409b6511e1cb83795ddb8071550b'
+)
+
 function Test-Provenance([string]$File) {
     $gh = Get-Command gh -ErrorAction SilentlyContinue | Select-Object -First 1
     if (-not $gh -or (Invoke-Native $gh.Source @('auth', 'status')).Code -ne 0) {
@@ -137,7 +148,7 @@ function Test-Provenance([string]$File) {
     }
     $result = Invoke-Native $gh.Source @('attestation', 'verify', $File, '--repo', $Repo)
     if ($result.Code -eq 0) { Write-Ok "$(Split-Path $File -Leaf) was built by this repository's release workflow (GitHub attestation)" }
-    elseif ((($result.Output -join ' ') -match 'HTTP 404|no attestations found') -and ((Split-Path $File -Leaf) -like '*-0.1.0-*')) { Write-Caution 'Build provenance not published for release 0.1.0; the SHA-256 checksum above was verified.' }   # only 0.1.0 was built outside GitHub Actions
+    elseif ((($result.Output -join ' ') -match 'HTTP 404|no attestations found') -and ((Get-FileHash -LiteralPath $File -Algorithm SHA256).Hash.ToLowerInvariant() -in $PinnedUnattested)) { Write-Caution 'Build provenance not published for release 0.1.0; the file matches the 0.1.0 build pinned in this script.' }   # only the pinned 0.1.0 builds may lack an attestation
     elseif (($result.Output -join ' ') -match 'unknown command') { Write-Info 'Build provenance not checked: this GitHub CLI is too old for "gh attestation".' }
     else { throw "The build provenance of $(Split-Path $File -Leaf) could not be verified; nothing was installed.`n$($result.Output -join "`n")" }
 }
@@ -282,7 +293,7 @@ function Install-PhoneApp([string]$Adb, [string]$Apk, [string]$Device) {
         return $false
     }
     Write-Ok 'Sidekick app installed on the phone'
-    [void](Invoke-Native $Adb @('-s', $Device, 'shell', 'am', 'start', '-n', "$Package/.MainActivity"))
+    [void](Invoke-Native $Adb @('-s', $Device, 'shell', 'am', 'start', '-n', "$Package/app.phonekit.deskpanel.MainActivity"))
     $true
 }
 
