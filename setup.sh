@@ -294,6 +294,40 @@ systemd_quote() {
 
 xml_escape() { printf '%s' "$1" | sed -e 's/&/\&amp;/g' -e 's/</\&lt;/g' -e 's/>/\&gt;/g'; }
 
+# macOS lists a login item under the app bundle its program lives in, else under the bare program name
+# (PhoneKitAgent, with a blank icon): the login item starts this launcher, which hands over to the agent in place
+make_bundle() {
+  local b="$app/Sidekick.app/Contents"
+  rm -rf "$app/Sidekick.app"
+  mkdir -p "$b/MacOS" "$b/Resources"
+  cat > "$b/MacOS/Sidekick" <<'EOF'
+#!/bin/sh
+exec "$(cd "$(dirname "$0")/../../.." && pwd)/PhoneKitAgent" "$@"
+EOF
+  chmod +x "$b/MacOS/Sidekick"
+  # builds before 0.1.1 do not carry the icon: take it from the releases repo (cosmetic, so a failure is ignored)
+  if [ -f "$app/sidekick.icns" ]; then cp "$app/sidekick.icns" "$b/Resources/sidekick.icns"
+  else curl -fsSL "https://raw.githubusercontent.com/$repo/main/sidekick.icns" -o "$b/Resources/sidekick.icns" 2>/dev/null || rm -f "$b/Resources/sidekick.icns"; fi
+  cat > "$b/Info.plist" <<EOF
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict>
+  <key>CFBundleIdentifier</key><string>app.sidekick.agent</string>
+  <key>CFBundleName</key><string>Sidekick</string>
+  <key>CFBundleExecutable</key><string>Sidekick</string>
+  <key>CFBundleIconFile</key><string>sidekick</string>
+  <key>CFBundlePackageType</key><string>APPL</string>
+  <key>LSUIElement</key><true/>
+</dict></plist>
+EOF
+  codesign --force --sign - "$app/Sidekick.app" >/dev/null 2>&1 || true
+  # Login Items draws the icon of the launcher file itself, so the launcher gets the logo too
+  if [ -f "$b/Resources/sidekick.icns" ]; then
+    osascript -l JavaScript -e 'function run(a) { ObjC.import("AppKit"); $.NSWorkspace.sharedWorkspace.setIconForFileOptions($.NSImage.alloc.initWithContentsOfFile(a[0]), a[1], 0) }' \
+      "$b/Resources/sidekick.icns" "$b/MacOS/Sidekick" >/dev/null 2>&1 || true
+  fi
+}
+
 stop_agent() {
   if [ "$os" = linux ] && systemd_user; then systemctl --user stop phonekit.service 2>/dev/null || true; fi
   if [ "$os" = osx ] && [ -f "$plist" ]; then launchctl unload "$plist" 2>/dev/null || true; fi
@@ -345,13 +379,14 @@ EOF
     systemctl --user enable phonekit.service >/dev/null 2>&1
     ok "systemd user service: $unit"
   else
+    make_bundle
     mkdir -p "$(dirname "$plist")"
     cat > "$plist" <<EOF
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0"><dict>
   <key>Label</key><string>app.phonekit.agent</string>
-  <key>ProgramArguments</key><array><string>$(xml_escape "$app/PhoneKitAgent")</string></array>
+  <key>ProgramArguments</key><array><string>$(xml_escape "$app/Sidekick.app/Contents/MacOS/Sidekick")</string></array>
   <key>EnvironmentVariables</key><dict>
     <key>PATH</key><string>/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin</string>
   </dict>
