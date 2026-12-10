@@ -302,7 +302,10 @@ make_bundle() {
   mkdir -p "$b/MacOS" "$b/Resources"
   cat > "$b/MacOS/Sidekick" <<'EOF'
 #!/bin/sh
-exec "$(cd "$(dirname "$0")/../../.." && pwd)/PhoneKitAgent" "$@"
+d="$(cd "$(dirname "$0")/../../.." && pwd)"
+# run through a hard link named Sidekick so Activity Monitor shows that name; refreshed each start, so updates carry over
+ln -f "$d/PhoneKitAgent" "$d/Sidekick" 2>/dev/null && exec "$d/Sidekick" "$@"
+exec "$d/PhoneKitAgent" "$@"
 EOF
   chmod +x "$b/MacOS/Sidekick"
   # builds before 0.1.1 do not carry the icon: take it from the releases repo (cosmetic, so a failure is ignored)
