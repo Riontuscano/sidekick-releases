@@ -122,7 +122,7 @@ version_ge() { # version_ge 2.93.1 2.93.0 -> 0 when the first is at least the se
 # when they are byte-for-byte these builds (hashes pinned here, not taken from the release, which could be replaced).
 pinned_unattested() {
   case "$1" in
-    a5acb5f8939786acd1d286105b1997ef7fc4161cccb21724f26451ef7477127e|acfcf59347892cd883fab8af684a0d805a8dd3468be4a839b057f6f46457583f|29a0e34fe36094aac3ff7f757d0f4045659de2c0ca41de62218c4704ad07cf46|3d0e8f4dae3c8c20d2562a94cdee9e4ab314e2712d0e772f0c8f30762ed7cf8d|f7699126e45c0602a4ce29462742d5c968a897b23ee311b6b20448b6a6d7eee5|6676e145357ffb91a3b6cbc543c839422f68409b6511e1cb83795ddb8071550b|54dfae2dfb8d90ca4020c5c6aefef5f325a75649b1094802370da6a79d3d2dc4|58abe08a60a1867ec44d5ed530363df408eb37e27bb368dc7140d8aa06a608dc|97f2a36ee93beac87911749713e8fcdfbce089bfadae940cb83a9e2dda8736af|ce0829413e3910da08735dfccef9e7c7991946bb49cc7ac4293e1b7194608030|277cc0bf52baa1c7509596f8b4b87f164f75f4c8ef3b492000020de39424310d) true ;;
+    a5acb5f8939786acd1d286105b1997ef7fc4161cccb21724f26451ef7477127e|acfcf59347892cd883fab8af684a0d805a8dd3468be4a839b057f6f46457583f|29a0e34fe36094aac3ff7f757d0f4045659de2c0ca41de62218c4704ad07cf46|3d0e8f4dae3c8c20d2562a94cdee9e4ab314e2712d0e772f0c8f30762ed7cf8d|f7699126e45c0602a4ce29462742d5c968a897b23ee311b6b20448b6a6d7eee5|6676e145357ffb91a3b6cbc543c839422f68409b6511e1cb83795ddb8071550b|2629c829cd140dab76d3b0bfda1a0f528fdc830dd53418492cdb10cb7d9e2781|229e0aed216d9ec756c2751668920d89a39218fb0988c76316c164328d5b66c1|ba1af6562cab03bd05308582e54dff009409aceee118363a994c6a4817bfb3e4|08fc838638c72f5247a49c2096705f8dd4754a0d0801ddc0809289d702270c8c|4ba046992854f1d6e08691854358210c2d12095ffff6dfaa28bdf37a6db4bd9b) true ;;
     *) false ;;
   esac
 }
@@ -663,6 +663,8 @@ main() {
     fi
   fi
 
+  if [ "$os" = osx ]; then mac_firewall; fi
+
   if [ "$start" = 0 ]; then
     step 'Done (not started)'
     info "Start it with $app/PhoneKitAgent"
@@ -687,12 +689,38 @@ main() {
   step 'Good to know'
   if [ "$phone_done" = 1 ]; then info 'Keep the phone plugged in: Sidekick wakes it and opens the panel.'
   elif [ "$phone" = 1 ]; then info 'Phone app later: plug the phone in and use Settings > General > Install the phone app, or run setup again.'; fi
-  info 'Wi-Fi only: install the app from the release page on the phone, then on the computer open'
+  info 'Wi-Fi only: install Sidekick from Google Play on the phone, then on the computer open'
   info 'Settings > General > Wi-Fi & Tailscale > Pair a phone over Wi-Fi and scan the QR code.'
   if [ "$os" = linux ]; then info 'With a firewall (ufw, firewalld), Wi-Fi also needs TCP port 8766 open on your local network.'; fi
   info "Until Wi-Fi is on, Sidekick only listens on this computer. Every connection it makes: https://github.com/$repo/blob/main/PRIVACY.md"
   info 'Updates: Sidekick updates itself from Settings. Run setup again any time to repair it.'
   info "Uninstall: curl -fsSL https://raw.githubusercontent.com/$repo/main/scripts/uninstall.sh | bash -s -- [--purge] [--apk]"
+}
+
+# macOS firewall: with it on, the phone cannot reach Sidekick over Wi-Fi until the agent is allowed. The agent is signed
+# with one fixed certificate, so the rule survives updates; it runs as the hard link "Sidekick" (see make_bundle).
+mac_firewall() {
+  local fw=/usr/libexec/ApplicationFirewall/socketfilterfw f need=0
+  [ -x "$fw" ] || return 0
+  "$fw" --getglobalstate 2>/dev/null | grep -q 'enabled' || return 0
+  ln -f "$app/PhoneKitAgent" "$app/Sidekick" 2>/dev/null || true
+  for f in "$app/PhoneKitAgent" "$app/Sidekick"; do
+    if [ -e "$f" ] && ! "$fw" --listapps 2>/dev/null | grep -qF "$f"; then need=1; fi
+  done
+  [ "$need" = 1 ] || return 0
+  step 'Firewall'
+  if ask 'The macOS firewall is on. Allow Sidekick through it so the phone can connect over Wi-Fi? (asks for your password)' y; then
+    for f in "$app/PhoneKitAgent" "$app/Sidekick"; do
+      [ -e "$f" ] || continue
+      if ! { sudo "$fw" --add "$f" >/dev/null && sudo "$fw" --unblockapp "$f" >/dev/null; }; then
+        caution 'Could not change the firewall. For Wi-Fi pairing allow Sidekick in System Settings > Network > Firewall > Options.'
+        return 0
+      fi
+    done
+    ok 'Sidekick is allowed through the firewall'
+  else
+    info 'For Wi-Fi pairing allow Sidekick in System Settings > Network > Firewall > Options.'
+  fi
 }
 
 # Everything runs from here, so a download cut off half way cannot run half a script.
