@@ -653,7 +653,7 @@ main() {
       if [ -n "$device" ]; then
         apk="$tmp/PhoneKit-$ver.apk"
         if ! download "$base/PhoneKit-$ver.apk" "$apk"; then
-          caution "Phone app skipped: the download failed ($base/PhoneKit-$ver.apk)."
+          caution "Phone app skipped: get Sidekick from Google Play: https://play.google.com/store/apps/details?id=app.sidekick.panel"
         elif ! check_sum "$apk" "$sums"; then
           caution 'Phone app skipped: the APK could not be verified.'
         elif install_phone_app "$apk" "$device"; then

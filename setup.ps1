@@ -459,7 +459,7 @@ function Install-PhoneKit {
                         Assert-Checksum $apk $sums
                         $phoneDone = Install-PhoneApp $adb $apk $device
                     } catch {
-                        Write-Caution "Phone app skipped: $($_.Exception.Message)"
+                        Write-Caution "Phone app skipped: $($_.Exception.Message) Get Sidekick from Google Play: https://play.google.com/store/apps/details?id=app.sidekick.panel"
                     }
                 }
             }
