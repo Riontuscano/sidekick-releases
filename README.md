@@ -21,9 +21,7 @@ Windows, in PowerShell (not as administrator):
 irm https://riontuscano.github.io/sidekick-releases/setup.ps1 | iex
 ```
 
-**2. Install the phone app**: download `PhoneKit-<version>.apk` from the
-[latest release](https://github.com/Riontuscano/sidekick-releases/releases/latest) on the phone and open it
-(Android asks once to allow installing apps from your browser).
+**2. Install the phone app**: get [Sidekick on Google Play](https://play.google.com/store/apps/details?id=app.sidekick.panel).
 
 **3. Pair**: the setup opens Sidekick's settings with a QR code. Scan it with the phone's camera and confirm.
 The phone connects over Wi-Fi. Both devices must be on the same network.
