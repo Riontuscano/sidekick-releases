@@ -48,7 +48,7 @@ code { font-size: 13px; }
   <div class="card">
     <h2>No Sidekick app yet?</h2>
     <p class="muted">Install it first (Android 5.0 or later), then scan the QR code again.</p>
-    <a class="btn secondary" href="https://github.com/Riontuscano/sidekick-releases/releases/latest">Download the app</a>
+    <a class="btn secondary" href="https://play.google.com/store/apps/details?id=app.sidekick.panel">Get it on Google Play</a>
   </div>
 
   <p class="muted">This page runs only in your browser. The pairing details are in the part of the link after <code>#</code>,
@@ -85,9 +85,9 @@ code { font-size: 13px; }
   // rebuilt from the checked fields only, so nothing else from the link reaches the intent syntax
   const query = ['v', 'pc', 'fp', 'port', 'h', 'c'].filter((k) => p.has(k)).map((k) => k + '=' + encodeURIComponent(p.get(k))).join('&');
   const android = /Android/i.test(navigator.userAgent);
-  const fallback = encodeURIComponent('https://github.com/Riontuscano/sidekick-releases/releases/latest');
+  const fallback = encodeURIComponent('https://play.google.com/store/apps/details?id=app.sidekick.panel');
   document.getElementById('open').href = android
-    ? `intent://pair?${query}#Intent;scheme=phonekit;package=app.phonekit.deskpanel;S.browser_fallback_url=${fallback};end`
+    ? `intent://pair?${query}#Intent;scheme=phonekit;package=app.sidekick.panel;S.browser_fallback_url=${fallback};end`
     : `phonekit://pair?${query}`;
   document.getElementById('plain').href = `phonekit://pair?${query}`;
   document.getElementById('plainWrap').hidden = !android;
