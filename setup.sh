@@ -410,7 +410,7 @@ start_agent() {
 
 # ---- phone ------------------------------------------------------------------------------------------------------
 phone_help() {
-  info 'On the phone (Android 5.0 or later):'
+  info 'On the phone (Android 8.0 or later):'
   info '  1. Settings > About phone: tap "Build number" seven times to turn on Developer options.'
   info '  2. Settings > System > Developer options: turn on "USB debugging".'
   info '     Xiaomi / Redmi / POCO: also turn on "Install via USB" and "USB debugging (Security settings)".'
@@ -468,8 +468,8 @@ install_phone_app() { # install_phone_app apk serial -> 0 when installed
   local apk="$1" device="$2" level out
   level="$("$adb" -s "$device" shell getprop ro.build.version.sdk 2>/dev/null | tr -d '\r[:space:]')"
   case "$level" in ''|*[!0-9]*) level=0 ;; esac
-  if [ "$level" -gt 0 ] && [ "$level" -lt 21 ]; then
-    caution "This phone runs Android API $level; Sidekick needs Android 5.0 (API 21) or later. The app was not installed."
+  if [ "$level" -gt 0 ] && [ "$level" -lt 26 ]; then
+    caution "This phone runs Android API $level; Sidekick needs Android 8.0 (API 26) or later. The app was not installed."
     return 1
   fi
   info "Installing $(basename "$apk") on $device (the phone may ask you to confirm) ..."
@@ -646,11 +646,18 @@ main() {
   if [ "$phone" = 1 ]; then
     step 'Phone app'
     if [ -z "$adb" ]; then caution 'Skipped: adb is not installed.'
-    elif ask 'Install the Sidekick app on a phone connected over USB now?' y; then
+    elif ask 'Set up the Sidekick app on a phone connected over USB now?' y; then
       info 'USB debugging lets an allowed computer control the phone. Allow only your own computers; you can'
       info 'revoke them under Developer options > "Revoke USB debugging authorisations".'
       device="$(select_phone)"
-      if [ -n "$device" ]; then
+      if [ -n "$device" ] && ! grep -q "PhoneKit-$ver.apk" "$sums"; then
+        # the app ships on Google Play: open its listing on the phone
+        if "$adb" -s "$device" shell am start -a android.intent.action.VIEW -d "market://details?id=app.sidekick.panel" >/dev/null 2>&1; then
+          ok 'Google Play is open on the phone: tap Install there.'
+        else
+          caution 'Could not open Google Play on the phone. Get Sidekick there: https://play.google.com/store/apps/details?id=app.sidekick.panel'
+        fi
+      elif [ -n "$device" ]; then
         apk="$tmp/PhoneKit-$ver.apk"
         if ! download "$base/PhoneKit-$ver.apk" "$apk"; then
           caution "Phone app skipped: get Sidekick from Google Play: https://play.google.com/store/apps/details?id=app.sidekick.panel"

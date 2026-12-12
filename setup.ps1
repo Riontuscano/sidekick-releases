@@ -226,7 +226,7 @@ function Get-Devices([string]$Adb) {
 }
 
 function Show-PhoneHelp {
-    Write-Info 'On the phone (Android 5.0 or later):'
+    Write-Info 'On the phone (Android 8.0 or later):'
     Write-Info '  1. Settings > About phone: tap "Build number" seven times to turn on Developer options.'
     Write-Info '  2. Settings > System > Developer options: turn on "USB debugging".'
     Write-Info '     Xiaomi / Redmi / POCO: also turn on "Install via USB" and "USB debugging (Security settings)".'
@@ -274,8 +274,8 @@ function Select-Phone([string]$Adb) {
 function Install-PhoneApp([string]$Adb, [string]$Apk, [string]$Device) {
     $sdkLevel = 0
     [void][int]::TryParse(("$((Invoke-Native $Adb @('-s', $Device, 'shell', 'getprop', 'ro.build.version.sdk')).Output)").Trim(), [ref]$sdkLevel)
-    if ($sdkLevel -gt 0 -and $sdkLevel -lt 21) {
-        Write-Caution "This phone runs Android API $sdkLevel; Sidekick needs Android 5.0 (API 21) or later. The app was not installed."
+    if ($sdkLevel -gt 0 -and $sdkLevel -lt 26) {
+        Write-Caution "This phone runs Android API $sdkLevel; Sidekick needs Android 8.0 (API 26) or later. The app was not installed."
         return $false
     }
     Write-Info "Installing $(Split-Path $Apk -Leaf) on $Device (the phone may ask you to confirm) ..."
@@ -451,11 +451,16 @@ function Install-PhoneKit {
             Write-Step 'Phone app'
             if (-not $adb) {
                 Write-Caution 'Skipped: adb is not installed.'
-            } elseif (Read-YesNo 'Install the Sidekick app on a phone connected over USB now?') {
+            } elseif (Read-YesNo 'Set up the Sidekick app on a phone connected over USB now?') {
                 Write-Info 'USB debugging lets an allowed computer control the phone. Allow only your own computers; you can'
                 Write-Info 'revoke them under Developer options > "Revoke USB debugging authorisations".'
                 $device = Select-Phone $adb
-                if ($device) {
+                if ($device -and -not (Select-String -LiteralPath $sums -SimpleMatch "PhoneKit-$ver.apk" -Quiet)) {
+                    # the app ships on Google Play: open its listing on the phone
+                    & $adb -s $device shell am start -a android.intent.action.VIEW -d 'market://details?id=app.sidekick.panel' *> $null
+                    if ($LASTEXITCODE -eq 0) { Write-Ok 'Google Play is open on the phone: tap Install there.' }
+                    else { Write-Caution 'Could not open Google Play on the phone. Get Sidekick there: https://play.google.com/store/apps/details?id=app.sidekick.panel' }
+                } elseif ($device) {
                     # The phone app is optional: a failed download or checksum skips it, and the agent (already
                     # installed and stopped for the update) still starts below.
                     try {
