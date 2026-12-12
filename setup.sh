@@ -118,11 +118,11 @@ version_ge() { # version_ge 2.93.1 2.93.0 -> 0 when the first is at least the se
   return 0
 }
 
-# Release 0.1.0 was built before the release workflow published attestations. Its files are accepted without one only
+# Releases 0.1.0 and 0.2.0 were built without the release workflow, so they have no attestation. Their files are accepted without one only
 # when they are byte-for-byte these builds (hashes pinned here, not taken from the release, which could be replaced).
 pinned_unattested() {
   case "$1" in
-    a5acb5f8939786acd1d286105b1997ef7fc4161cccb21724f26451ef7477127e|acfcf59347892cd883fab8af684a0d805a8dd3468be4a839b057f6f46457583f|29a0e34fe36094aac3ff7f757d0f4045659de2c0ca41de62218c4704ad07cf46|3d0e8f4dae3c8c20d2562a94cdee9e4ab314e2712d0e772f0c8f30762ed7cf8d|f7699126e45c0602a4ce29462742d5c968a897b23ee311b6b20448b6a6d7eee5|6676e145357ffb91a3b6cbc543c839422f68409b6511e1cb83795ddb8071550b) true ;;
+    a5acb5f8939786acd1d286105b1997ef7fc4161cccb21724f26451ef7477127e|acfcf59347892cd883fab8af684a0d805a8dd3468be4a839b057f6f46457583f|29a0e34fe36094aac3ff7f757d0f4045659de2c0ca41de62218c4704ad07cf46|3d0e8f4dae3c8c20d2562a94cdee9e4ab314e2712d0e772f0c8f30762ed7cf8d|f7699126e45c0602a4ce29462742d5c968a897b23ee311b6b20448b6a6d7eee5|6676e145357ffb91a3b6cbc543c839422f68409b6511e1cb83795ddb8071550b|54dfae2dfb8d90ca4020c5c6aefef5f325a75649b1094802370da6a79d3d2dc4|58abe08a60a1867ec44d5ed530363df408eb37e27bb368dc7140d8aa06a608dc|97f2a36ee93beac87911749713e8fcdfbce089bfadae940cb83a9e2dda8736af|ce0829413e3910da08735dfccef9e7c7991946bb49cc7ac4293e1b7194608030|277cc0bf52baa1c7509596f8b4b87f164f75f4c8ef3b492000020de39424310d) true ;;
     *) false ;;
   esac
 }
@@ -145,8 +145,8 @@ check_provenance() {
   elif printf '%s' "$out" | grep -qi 'unknown command'; then
     info 'Build provenance not checked: this GitHub CLI is too old for "gh attestation".'
   elif printf '%s' "$out" | grep -qiE 'HTTP 404|no attestations found' && pinned_unattested "$(sha256_of "$1" | tr 'A-F' 'a-f')"; then
-    # only the pinned 0.1.0 builds may lack an attestation; anything else without one still stops here
-    caution "Build provenance not published for release 0.1.0; the file matches the 0.1.0 build pinned in this script."
+    # only the pinned 0.1.0 and 0.2.0 builds may lack an attestation; anything else without one still stops here
+    caution "Build provenance not published for this release; the file matches a build pinned in this script."
   else
     die "the build provenance of $(basename "$1") could not be verified; nothing was installed. $out"
   fi
