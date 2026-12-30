@@ -3,7 +3,7 @@
 # Sidekick
 
 Turn a spare Android phone into a desk panel for your computer: PC stats, music controls, AI coding sessions
-(Claude Code, Codex) with allow/deny from the phone, and quick games. Works over Wi-Fi or USB. No account, no cloud.
+(Claude Code, Codex) with allow/deny from the phone, and quick games. Works over Wi-Fi or USB. No account, no telemetry. The computer app is free; the phone app has a free 7-day trial on Google Play.
 
 ## Get started
 
@@ -38,4 +38,4 @@ Run the same command any time to repair or update. Your settings are kept.
 
 Sidekick talks only to your own computer. See [PRIVACY.md](PRIVACY.md) for every connection it makes.
 
-Licensed under the MIT license ([LICENSE](LICENSE)); third-party notices in [NOTICE.md](NOTICE.md).
+Sidekick is proprietary software: see [LICENSE](LICENSE), the [terms and refunds](https://riontuscano.github.io/sidekick-releases/terms.html) and the third-party notices in [NOTICE.md](NOTICE.md).

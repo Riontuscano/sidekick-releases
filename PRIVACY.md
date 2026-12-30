@@ -1,10 +1,10 @@
 # Privacy policy
 
-Sidekick has no accounts, no servers of its own, no telemetry, no analytics and no crash reporting. The project never
-receives any data from you. This page lists every place the agent (on your computer) and the Android app (on your
+Sidekick has no accounts, no telemetry, no analytics and no crash reporting. Your desk data never goes to a server of
+Sidekick's. Its one online service is the licence check described below, which sees only your Google Play purchase. This page lists every place the agent (on your computer) and the Android app (on your
 phone) connect to, so you can see exactly what leaves your machine and turn it off.
 
-Last updated: 2026-11-15 (Sidekick 0.9.6).
+Last updated: 2026-12-30.
 
 ## What stays on your devices
 
@@ -107,6 +107,20 @@ When the phone has no internet connection of its own, the agent can fetch the pu
 Hacker News, Frankfurter, CoinGecko) on its behalf. Only those hosts are allowed, and the same data is sent.
 
 Third-party services have their own privacy policies; Sidekick does not control what they log.
+
+## Purchases and the licence check
+
+You buy Sidekick, or start its free trial, through Google Play. Google handles the payment; Sidekick never sees your
+card, name or email address. Google's privacy policy applies to the purchase.
+
+To unlock the panel, the phone app sends the purchase token Google Play gave it to Sidekick's licence service (a
+Cloudflare Worker run by Sidekick's developer). The service asks Google whether the purchase is active and answers with
+a signed licence: the plan, when it expires and a pseudonymous ID Google provides for your account. The phone keeps the
+licence and passes it to the agent on your computer, which checks it offline. The phone repeats the check about once a
+day.
+
+The service keeps no database of purchases. Cloudflare's standard request logs (IP address, time) apply and are kept as
+Cloudflare's policy describes. Nothing else about you, your phone or your computer is sent.
 
 ## Contact
 

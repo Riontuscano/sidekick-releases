@@ -20,8 +20,8 @@
 <h1>Privacy, in plain sight.</h1>
 <p class="intro">Every connection. What leaves your devices. And how to turn it off.</p>
 <article aria-label="Sidekick privacy policy">
-<p>Sidekick has no accounts, no servers of its own, no telemetry, no analytics and no crash reporting. The project never receives any data from you. This page lists every place the agent (on your computer) and the Android app (on your phone) connect to, so you can see exactly what leaves your machine and turn it off.</p>
-<p>Last updated: 6 December 2026</p>
+<p>Sidekick has no accounts, no telemetry, no analytics and no crash reporting. Your desk data (stats, music, shortcuts, calendars, sessions…) never goes to a server of Sidekick’s. Its one online service is the licence check described below, which sees only your Google Play purchase. This page lists every place the agent (on your computer) and the Android app (on your phone) connect to, so you can see exactly what leaves your machine and turn it off.</p>
+<p>Last updated: 30 December 2026</p>
 <h2>What stays on your devices</h2>
 <ul>
 <li><strong>Settings and layouts</strong>: <code>config.json</code> in <code>%APPDATA%\PhoneKit</code> (Windows), <code>~/.config/PhoneKit</code> (Linux) or <code>~/Library/Application Support/PhoneKit</code> (macOS), plus <code>data.json</code> (pushed values and notifications) next to it. On macOS and Linux these files are readable only by your user (0600).</li>
@@ -224,13 +224,17 @@
 </div>
 <p>When the phone has no internet connection of its own, the agent can fetch the public widget feeds above (Open-Meteo, Hacker News, Frankfurter, CoinGecko) on its behalf. Only those hosts are allowed, and the same data is sent.</p>
 <p>Third-party services have their own privacy policies; Sidekick does not control what they log.</p>
+<h2>Purchases and the licence check</h2>
+<p>You buy Sidekick, or start its free trial, through Google Play. Google handles the payment; Sidekick never sees your card, name or email address. Google’s privacy policy applies to the purchase.</p>
+<p>To unlock the panel, the phone app sends the purchase token Google Play gave it to Sidekick’s licence service (a Cloudflare Worker run by Sidekick’s developer). The service asks Google whether the purchase is active and answers with a signed licence: the plan, when it expires and a pseudonymous ID Google provides for your account. The phone keeps the licence and passes it to the agent on your computer, which checks it offline. The phone repeats the check about once a day.</p>
+<p>The service keeps no database of purchases. Cloudflare’s standard request logs (IP address, time) apply and are kept as Cloudflare’s policy describes. Nothing else about you, your phone or your computer is sent.</p>
 <h2>Contact</h2>
 <p>Questions or concerns: open an issue at <a href="https://github.com/Riontuscano/sidekick-releases/issues">https://github.com/Riontuscano/sidekick-releases/issues</a>, or for anything sensitive see <a href="https://github.com/Riontuscano/sidekick-releases/blob/main/SECURITY.md">SECURITY.md</a>.</p>
 <p>Questions: open an issue at <a href="https://github.com/Riontuscano/sidekick-releases/issues">https://github.com/Riontuscano/sidekick-releases/issues</a>.</p>
 </article>
 </main>
 <footer class="site-footer wrap"><a class="brand" href="index.html"><img src="logo.svg" width="33" height="33" alt="">Sidekick</a><span>© 2026 Sidekick</span>
-<div class="footer-links"><a href="privacy.html">Privacy</a><a href="https://github.com/Riontuscano/sidekick-releases">GitHub ↗</a><span>MIT</span>
+<div class="footer-links"><a href="privacy.html">Privacy</a><a href="terms.html">Terms &amp; refunds</a><a href="https://github.com/Riontuscano/sidekick-releases">GitHub ↗</a>
 </div>
 </footer>
 </body></html>
