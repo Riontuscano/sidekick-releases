@@ -529,10 +529,10 @@ function Install-PhoneKit {
         Write-Step 'Good to know'
         if ($phoneDone) { Write-Info 'Keep the phone plugged in: Sidekick wakes it and opens the panel.' }
         elseif (-not $NoPhone) {
-            Write-Info "Phone app later: plug the phone in and use Settings > General > Install the phone app, or run setup again."
+            Write-Info "Phone app later: plug the phone in and use Sidekick > General > Phone & PC > Install the phone app, or run setup again."
         }
         Write-Info 'Wi-Fi only: install the app from the release page on the phone, then on the computer open'
-        Write-Info 'Settings > General > Wi-Fi & Tailscale > Pair a phone over Wi-Fi and scan the QR code.'
+        Write-Info 'Sidekick > General > Phone & PC > Wi-Fi & Tailscale > Pair a phone over Wi-Fi and scan the QR code.'
         Write-Info 'When you turn Wi-Fi on, Windows asks to let Sidekick through the firewall: allow Private networks only.'
         Write-Info "Until then Sidekick only listens on this computer. Every connection it makes: https://github.com/$Repo/blob/main/PRIVACY.md"
         Write-Info 'Updates: Sidekick updates itself from Settings. Run setup again any time to repair it.'

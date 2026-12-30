@@ -695,9 +695,9 @@ main() {
 
   step 'Good to know'
   if [ "$phone_done" = 1 ]; then info 'Keep the phone plugged in: Sidekick wakes it and opens the panel.'
-  elif [ "$phone" = 1 ]; then info 'Phone app later: plug the phone in and use Settings > General > Install the phone app, or run setup again.'; fi
+  elif [ "$phone" = 1 ]; then info 'Phone app later: plug the phone in and use Sidekick > General > Phone & PC > Install the phone app, or run setup again.'; fi
   info 'Wi-Fi only: install Sidekick from Google Play on the phone, then on the computer open'
-  info 'Settings > General > Wi-Fi & Tailscale > Pair a phone over Wi-Fi and scan the QR code.'
+  info 'Sidekick > General > Phone & PC > Wi-Fi & Tailscale > Pair a phone over Wi-Fi and scan the QR code.'
   if [ "$os" = linux ]; then info 'With a firewall (ufw, firewalld), Wi-Fi also needs TCP port 8766 open on your local network.'; fi
   info "Until Wi-Fi is on, Sidekick only listens on this computer. Every connection it makes: https://github.com/$repo/blob/main/PRIVACY.md"
   info 'Updates: Sidekick updates itself from Settings. Run setup again any time to repair it.'
